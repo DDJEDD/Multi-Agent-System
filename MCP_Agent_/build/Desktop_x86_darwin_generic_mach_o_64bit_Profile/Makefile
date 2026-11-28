@@ -438,6 +438,7 @@ DIST          = ../../prompt.md \
 		/opt/homebrew/share/qt/mkspecs/features/qt_config.prf \
 		/opt/homebrew/share/qt/mkspecs/macx-clang/qmake.conf \
 		/opt/homebrew/share/qt/mkspecs/features/spec_post.prf \
+		../../.qmake.stash \
 		/opt/homebrew/share/qt/mkspecs/features/exclusive_builds.prf \
 		/opt/homebrew/share/qt/mkspecs/features/mac/sdk.prf \
 		/opt/homebrew/share/qt/mkspecs/features/toolchain.prf \
@@ -503,7 +504,7 @@ TARGET        = MCP_Agent.app/Contents/MacOS/MCP_Agent
 EXPORT_QMAKE_MAC_SDK = macosx
 EXPORT_QMAKE_MAC_SDK_VERSION = 26.5
 EXPORT_QMAKE_XCODE_DEVELOPER_PATH = /Library/Developer/CommandLineTools
-EXPORT__QMAKE_STASH_ = 
+EXPORT__QMAKE_STASH_ = /Users/worker/Multi-Agent-System-1/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/.qmake.stash
 EXPORT_VALID_ARCHS = arm64
 EXPORT_DEFAULT_ARCHS = arm64
 EXPORT_ARCHS = $(filter $(EXPORT_VALID_ARCHS), $(if $(ARCHS), $(ARCHS), $(if $(EXPORT_DEFAULT_ARCHS), $(EXPORT_DEFAULT_ARCHS), $(EXPORT_VALID_ARCHS))))
@@ -864,6 +865,7 @@ Makefile: ../../MCP_Agent.pro /opt/homebrew/share/qt/mkspecs/macx-clang/qmake.co
 		/opt/homebrew/share/qt/mkspecs/features/qt_config.prf \
 		/opt/homebrew/share/qt/mkspecs/macx-clang/qmake.conf \
 		/opt/homebrew/share/qt/mkspecs/features/spec_post.prf \
+		.qmake.stash \
 		/opt/homebrew/share/qt/mkspecs/features/exclusive_builds.prf \
 		/opt/homebrew/share/qt/mkspecs/features/mac/sdk.prf \
 		/opt/homebrew/share/qt/mkspecs/features/toolchain.prf \
@@ -1247,6 +1249,7 @@ Makefile: ../../MCP_Agent.pro /opt/homebrew/share/qt/mkspecs/macx-clang/qmake.co
 /opt/homebrew/share/qt/mkspecs/features/qt_config.prf:
 /opt/homebrew/share/qt/mkspecs/macx-clang/qmake.conf:
 /opt/homebrew/share/qt/mkspecs/features/spec_post.prf:
+.qmake.stash:
 /opt/homebrew/share/qt/mkspecs/features/exclusive_builds.prf:
 /opt/homebrew/share/qt/mkspecs/features/mac/sdk.prf:
 /opt/homebrew/share/qt/mkspecs/features/toolchain.prf:
@@ -1322,7 +1325,7 @@ clean: compiler_clean
 
 distclean: clean 
 	-$(DEL_FILE) -r MCP_Agent.app
-	-$(DEL_FILE) /Users/worker/Multi-Agent-System-1/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/MCP_Agent.app.dSYM/Contents/Resources/DWARF/MCP_Agent /Users/worker/Multi-Agent-System-1/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/MCP_Agent.app.dSYM/Contents/Info.plist
+	-$(DEL_FILE) /Users/worker/Multi-Agent-System-1/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/MCP_Agent.app.dSYM/Contents/Resources/DWARF/MCP_Agent .qmake.stash /Users/worker/Multi-Agent-System-1/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/MCP_Agent.app.dSYM/Contents/Info.plist
 	-$(DEL_FILE) Makefile
 
 
@@ -1868,16 +1871,38 @@ workflowcanvas.o: ../../workflowcanvas.cpp ../../workflowcanvas.h \
 		/opt/homebrew/lib/QtGui.framework/Headers/QPen \
 		/opt/homebrew/lib/QtCore.framework/Headers/QRectF \
 		/opt/homebrew/lib/QtCore.framework/Headers/QtGlobal \
-		/opt/homebrew/lib/QtCore.framework/Headers/QEvent \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QApplication \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QComboBox \
+		/opt/homebrew/lib/QtCore.framework/Headers/QDir \
+		/opt/homebrew/lib/QtGui.framework/Headers/QDrag \
+		/opt/homebrew/lib/QtGui.framework/Headers/QDragEnterEvent \
+		/opt/homebrew/lib/QtGui.framework/Headers/QDragLeaveEvent \
+		/opt/homebrew/lib/QtGui.framework/Headers/QDragMoveEvent \
+		/opt/homebrew/lib/QtGui.framework/Headers/QDropEvent \
+		/opt/homebrew/lib/QtCore.framework/Headers/QFile \
+		/opt/homebrew/lib/QtCore.framework/Headers/QFileInfo \
 		/opt/homebrew/lib/QtGui.framework/Headers/QFont \
 		/opt/homebrew/lib/QtGui.framework/Headers/QFontMetrics \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QFrame \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QHBoxLayout \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonArray \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonDocument \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonObject \
+		/opt/homebrew/lib/QtGui.framework/Headers/QKeyEvent \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QLabel \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QLineEdit \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QMenu \
+		/opt/homebrew/lib/QtCore.framework/Headers/QMimeData \
 		/opt/homebrew/lib/QtGui.framework/Headers/QMouseEvent \
 		/opt/homebrew/lib/QtGui.framework/Headers/QPaintEvent \
 		/opt/homebrew/lib/QtCore.framework/Headers/QPropertyAnimation \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QPushButton \
 		/opt/homebrew/lib/QtGui.framework/Headers/QResizeEvent \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QScrollArea \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QScrollBar \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QStyleFactory \
 		/opt/homebrew/lib/QtGui.framework/Headers/QShowEvent \
+		/opt/homebrew/lib/QtCore.framework/Headers/QUuid \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QVBoxLayout \
 		/opt/homebrew/lib/QtGui.framework/Headers/QWheelEvent \
 		/opt/homebrew/lib/QtCore.framework/Headers/QtMath

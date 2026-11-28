@@ -142,6 +142,103 @@ void GlassSegmentedControl::currentChanged(int _t1)
     QMetaObject::activate<void>(this, &staticMetaObject, 0, nullptr, _t1);
 }
 namespace {
+struct qt_meta_tag_ZN12FunnelCanvasE_t {};
+} // unnamed namespace
+
+template <> constexpr inline auto FunnelCanvas::qt_create_metaobjectdata<qt_meta_tag_ZN12FunnelCanvasE_t>()
+{
+    namespace QMC = QtMocConstants;
+    QtMocHelpers::StringRefStorage qt_stringData {
+        "FunnelCanvas",
+        "contentEdited",
+        "",
+        "structureEdited"
+    };
+
+    QtMocHelpers::UintData qt_methods {
+        // Signal 'contentEdited'
+        QtMocHelpers::SignalData<void()>(1, 2, QMC::AccessPublic, QMetaType::Void),
+        // Signal 'structureEdited'
+        QtMocHelpers::SignalData<void()>(3, 2, QMC::AccessPublic, QMetaType::Void),
+    };
+    QtMocHelpers::UintData qt_properties {
+    };
+    QtMocHelpers::UintData qt_enums {
+    };
+    return QtMocHelpers::metaObjectData<FunnelCanvas, qt_meta_tag_ZN12FunnelCanvasE_t>(QMC::MetaObjectFlag{}, qt_stringData,
+            qt_methods, qt_properties, qt_enums);
+}
+Q_CONSTINIT const QMetaObject FunnelCanvas::staticMetaObject = { {
+    QMetaObject::SuperData::link<QWidget::staticMetaObject>(),
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN12FunnelCanvasE_t>.stringdata,
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN12FunnelCanvasE_t>.data,
+    qt_static_metacall,
+    nullptr,
+    qt_staticMetaObjectRelocatingContent<qt_meta_tag_ZN12FunnelCanvasE_t>.metaTypes,
+    nullptr
+} };
+
+void FunnelCanvas::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
+{
+    auto *_t = static_cast<FunnelCanvas *>(_o);
+    if (_c == QMetaObject::InvokeMetaMethod) {
+        switch (_id) {
+        case 0: _t->contentEdited(); break;
+        case 1: _t->structureEdited(); break;
+        default: ;
+        }
+    }
+    if (_c == QMetaObject::IndexOfMethod) {
+        if (QtMocHelpers::indexOfMethod<void (FunnelCanvas::*)()>(_a, &FunnelCanvas::contentEdited, 0))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (FunnelCanvas::*)()>(_a, &FunnelCanvas::structureEdited, 1))
+            return;
+    }
+}
+
+const QMetaObject *FunnelCanvas::metaObject() const
+{
+    return QObject::d_ptr->metaObject ? QObject::d_ptr->dynamicMetaObject() : &staticMetaObject;
+}
+
+void *FunnelCanvas::qt_metacast(const char *_clname)
+{
+    if (!_clname) return nullptr;
+    if (!strcmp(_clname, qt_staticMetaObjectStaticContent<qt_meta_tag_ZN12FunnelCanvasE_t>.strings))
+        return static_cast<void*>(this);
+    return QWidget::qt_metacast(_clname);
+}
+
+int FunnelCanvas::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
+{
+    _id = QWidget::qt_metacall(_c, _id, _a);
+    if (_id < 0)
+        return _id;
+    if (_c == QMetaObject::InvokeMetaMethod) {
+        if (_id < 2)
+            qt_static_metacall(this, _c, _id, _a);
+        _id -= 2;
+    }
+    if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
+        if (_id < 2)
+            *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
+        _id -= 2;
+    }
+    return _id;
+}
+
+// SIGNAL 0
+void FunnelCanvas::contentEdited()
+{
+    QMetaObject::activate(this, &staticMetaObject, 0, nullptr);
+}
+
+// SIGNAL 1
+void FunnelCanvas::structureEdited()
+{
+    QMetaObject::activate(this, &staticMetaObject, 1, nullptr);
+}
+namespace {
 struct qt_meta_tag_ZN14WorkflowCanvasE_t {};
 } // unnamed namespace
 

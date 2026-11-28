@@ -1,0 +1,91 @@
+{
+    "edges": [
+        {
+            "from": "in",
+            "id": "e1",
+            "label": "",
+            "to": "if"
+        },
+        {
+            "from": "if",
+            "id": "e2",
+            "label": "ответ",
+            "to": "say"
+        },
+        {
+            "from": "hook",
+            "id": "e4",
+            "label": "",
+            "to": "to-agent"
+        }
+    ],
+    "id": "ab6c2406-1789-436c-87f1-c1215775c28b",
+    "mode": "dialog",
+    "name": "Первый контакт",
+    "nodes": [
+        {
+            "config": {
+            },
+            "hasIn": false,
+            "hasOut": true,
+            "id": "in",
+            "kind": "channel",
+            "title": "Входящее",
+            "type": "message.in",
+            "x": 40,
+            "y": 120
+        },
+        {
+            "config": {
+                "rule": "если человек написал"
+            },
+            "hasIn": true,
+            "hasOut": true,
+            "id": "if",
+            "kind": "guard",
+            "title": "Условие",
+            "type": "condition",
+            "x": 280,
+            "y": 120
+        },
+        {
+            "config": {
+                "text": "Здравствуйте"
+            },
+            "hasIn": true,
+            "hasOut": true,
+            "id": "say",
+            "kind": "tool",
+            "title": "Ответ",
+            "type": "reply",
+            "x": 520,
+            "y": 40
+        },
+        {
+            "config": {
+                "agent": "Главный агент"
+            },
+            "hasIn": true,
+            "hasOut": true,
+            "id": "to-agent",
+            "kind": "sub",
+            "title": "Агенту",
+            "type": "handoff",
+            "x": 520,
+            "y": 210
+        },
+        {
+            "config": {
+                "path": "/lead"
+            },
+            "hasIn": false,
+            "hasOut": true,
+            "id": "hook",
+            "kind": "channel",
+            "title": "Webhook",
+            "type": "webhook",
+            "x": 40,
+            "y": 250
+        }
+    ]
+}

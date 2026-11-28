@@ -9,6 +9,7 @@
 #include "../../mainwindow.h"
 #include <QtGui/qtextcursor.h>
 #include <QtCore/qmetatype.h>
+#include <QtCore/QList>
 
 #include <QtCore/qtmochelpers.h>
 
@@ -96,12 +97,15 @@ template <> constexpr inline auto NetworkBackdrop::qt_create_metaobjectdata<qt_m
 {
     namespace QMC = QtMocConstants;
     QtMocHelpers::StringRefStorage qt_stringData {
-        "NetworkBackdrop"
+        "NetworkBackdrop",
+        "glow"
     };
 
     QtMocHelpers::UintData qt_methods {
     };
     QtMocHelpers::UintData qt_properties {
+        // property 'glow'
+        QtMocHelpers::PropertyData<qreal>(1, QMetaType::QReal, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet),
     };
     QtMocHelpers::UintData qt_enums {
     };
@@ -121,10 +125,20 @@ Q_CONSTINIT const QMetaObject NetworkBackdrop::staticMetaObject = { {
 void NetworkBackdrop::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
 {
     auto *_t = static_cast<NetworkBackdrop *>(_o);
-    (void)_t;
-    (void)_c;
-    (void)_id;
-    (void)_a;
+    if (_c == QMetaObject::ReadProperty) {
+        void *_v = _a[0];
+        switch (_id) {
+        case 0: *reinterpret_cast<qreal*>(_v) = _t->glow(); break;
+        default: break;
+        }
+    }
+    if (_c == QMetaObject::WriteProperty) {
+        void *_v = _a[0];
+        switch (_id) {
+        case 0: _t->setGlow(*reinterpret_cast<qreal*>(_v)); break;
+        default: break;
+        }
+    }
 }
 
 const QMetaObject *NetworkBackdrop::metaObject() const
@@ -143,6 +157,14 @@ void *NetworkBackdrop::qt_metacast(const char *_clname)
 int NetworkBackdrop::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
 {
     _id = QWidget::qt_metacall(_c, _id, _a);
+    if (_id < 0)
+        return _id;
+    if (_c == QMetaObject::ReadProperty || _c == QMetaObject::WriteProperty
+            || _c == QMetaObject::ResetProperty || _c == QMetaObject::BindableProperty
+            || _c == QMetaObject::RegisterPropertyMetaType) {
+        qt_static_metacall(this, _c, _id, _a);
+        _id -= 1;
+    }
     return _id;
 }
 namespace {
@@ -573,11 +595,11 @@ template <> constexpr inline auto SubagentCard::qt_create_metaobjectdata<qt_meta
         "clicked",
         "",
         "id",
-        "settingsRequested",
         "nameEdited",
         "newName",
         "enabledToggled",
-        "enabled"
+        "enabled",
+        "settingsRequested"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -585,17 +607,17 @@ template <> constexpr inline auto SubagentCard::qt_create_metaobjectdata<qt_meta
         QtMocHelpers::SignalData<void(const QString &)>(1, 2, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::QString, 3 },
         }}),
-        // Signal 'settingsRequested'
-        QtMocHelpers::SignalData<void(const QString &)>(4, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 3 },
-        }}),
         // Signal 'nameEdited'
-        QtMocHelpers::SignalData<void(const QString &, const QString &)>(5, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 3 }, { QMetaType::QString, 6 },
+        QtMocHelpers::SignalData<void(const QString &, const QString &)>(4, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 3 }, { QMetaType::QString, 5 },
         }}),
         // Signal 'enabledToggled'
-        QtMocHelpers::SignalData<void(const QString &, bool)>(7, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 3 }, { QMetaType::Bool, 8 },
+        QtMocHelpers::SignalData<void(const QString &, bool)>(6, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 3 }, { QMetaType::Bool, 7 },
+        }}),
+        // Signal 'settingsRequested'
+        QtMocHelpers::SignalData<void(const QString &)>(8, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 3 },
         }}),
     };
     QtMocHelpers::UintData qt_properties {
@@ -621,20 +643,20 @@ void SubagentCard::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
         case 0: _t->clicked((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
-        case 1: _t->settingsRequested((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
-        case 2: _t->nameEdited((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2]))); break;
-        case 3: _t->enabledToggled((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<bool>>(_a[2]))); break;
+        case 1: _t->nameEdited((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2]))); break;
+        case 2: _t->enabledToggled((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<bool>>(_a[2]))); break;
+        case 3: _t->settingsRequested((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
         default: ;
         }
     }
     if (_c == QMetaObject::IndexOfMethod) {
         if (QtMocHelpers::indexOfMethod<void (SubagentCard::*)(const QString & )>(_a, &SubagentCard::clicked, 0))
             return;
-        if (QtMocHelpers::indexOfMethod<void (SubagentCard::*)(const QString & )>(_a, &SubagentCard::settingsRequested, 1))
+        if (QtMocHelpers::indexOfMethod<void (SubagentCard::*)(const QString & , const QString & )>(_a, &SubagentCard::nameEdited, 1))
             return;
-        if (QtMocHelpers::indexOfMethod<void (SubagentCard::*)(const QString & , const QString & )>(_a, &SubagentCard::nameEdited, 2))
+        if (QtMocHelpers::indexOfMethod<void (SubagentCard::*)(const QString & , bool )>(_a, &SubagentCard::enabledToggled, 2))
             return;
-        if (QtMocHelpers::indexOfMethod<void (SubagentCard::*)(const QString & , bool )>(_a, &SubagentCard::enabledToggled, 3))
+        if (QtMocHelpers::indexOfMethod<void (SubagentCard::*)(const QString & )>(_a, &SubagentCard::settingsRequested, 3))
             return;
     }
 }
@@ -677,21 +699,21 @@ void SubagentCard::clicked(const QString & _t1)
 }
 
 // SIGNAL 1
-void SubagentCard::settingsRequested(const QString & _t1)
+void SubagentCard::nameEdited(const QString & _t1, const QString & _t2)
 {
-    QMetaObject::activate<void>(this, &staticMetaObject, 1, nullptr, _t1);
+    QMetaObject::activate<void>(this, &staticMetaObject, 1, nullptr, _t1, _t2);
 }
 
 // SIGNAL 2
-void SubagentCard::nameEdited(const QString & _t1, const QString & _t2)
+void SubagentCard::enabledToggled(const QString & _t1, bool _t2)
 {
     QMetaObject::activate<void>(this, &staticMetaObject, 2, nullptr, _t1, _t2);
 }
 
 // SIGNAL 3
-void SubagentCard::enabledToggled(const QString & _t1, bool _t2)
+void SubagentCard::settingsRequested(const QString & _t1)
 {
-    QMetaObject::activate<void>(this, &staticMetaObject, 3, nullptr, _t1, _t2);
+    QMetaObject::activate<void>(this, &staticMetaObject, 3, nullptr, _t1);
 }
 namespace {
 struct qt_meta_tag_ZN10MainWindowE_t {};
@@ -702,80 +724,139 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
     namespace QMC = QtMocConstants;
     QtMocHelpers::StringRefStorage qt_stringData {
         "MainWindow",
-        "messageSubmitted",
+        "mainAgentSelected",
         "",
+        "subagentSelected",
+        "id",
+        "addSubagentRequested",
+        "subagentRemoveRequested",
+        "mainAgentRenamed",
+        "newName",
+        "subagentRenamed",
+        "mainAgentRoleChanged",
+        "role",
+        "subagentRoleChanged",
+        "messageSubmitted",
         "agentId",
         "backendName",
         "text",
-        "addSubagentRequested",
-        "subagentRemoveRequested",
-        "id",
-        "subagentRenamed",
-        "newName",
-        "subagentRoleChanged",
-        "newRole",
-        "mainAgentSelected",
-        "subagentSelected",
-        "mainAgentRenamed",
-        "mainAgentRoleChanged",
-        "appCredentialsChanged",
-        "botToken",
-        "geminiApiKey",
+        "appTelegramTokenChanged",
+        "token",
+        "appAiKeyChanged",
+        "apiKey",
+        "appAiModelChanged",
+        "model",
+        "handleAgentReplyForUI",
+        "chatId",
+        "QList<DelayedMessage>",
+        "messages",
+        "handleThinkingContext",
+        "stage",
+        "message",
         "handleSendClicked",
         "updateUptime",
-        "refreshTokenStatsCards",
-        "addLogEntryToUi",
-        "CallLog::Entry",
-        "entry"
+        "showSettings",
+        "showMainView",
+        "selectMainAgent",
+        "selectSubagent",
+        "refreshAgentsFromDisk",
+        "toggleAgentListCollapsed",
+        "openBackgroundPicker",
+        "openThemeCreator",
+        "themeId",
+        "openAppSettings",
+        "openMainAgentSettings",
+        "openSubagentSettings",
+        "refreshWorkflow"
     };
 
     QtMocHelpers::UintData qt_methods {
-        // Signal 'messageSubmitted'
-        QtMocHelpers::SignalData<void(const QString &, const QString &, const QString &)>(1, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 3 }, { QMetaType::QString, 4 }, { QMetaType::QString, 5 },
+        // Signal 'mainAgentSelected'
+        QtMocHelpers::SignalData<void()>(1, 2, QMC::AccessPublic, QMetaType::Void),
+        // Signal 'subagentSelected'
+        QtMocHelpers::SignalData<void(const QString &)>(3, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 4 },
         }}),
         // Signal 'addSubagentRequested'
-        QtMocHelpers::SignalData<void()>(6, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::SignalData<void()>(5, 2, QMC::AccessPublic, QMetaType::Void),
         // Signal 'subagentRemoveRequested'
+        QtMocHelpers::SignalData<void(const QString &)>(6, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 4 },
+        }}),
+        // Signal 'mainAgentRenamed'
         QtMocHelpers::SignalData<void(const QString &)>(7, 2, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::QString, 8 },
         }}),
         // Signal 'subagentRenamed'
         QtMocHelpers::SignalData<void(const QString &, const QString &)>(9, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 8 }, { QMetaType::QString, 10 },
-        }}),
-        // Signal 'subagentRoleChanged'
-        QtMocHelpers::SignalData<void(const QString &, const QString &)>(11, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 8 }, { QMetaType::QString, 12 },
-        }}),
-        // Signal 'mainAgentSelected'
-        QtMocHelpers::SignalData<void()>(13, 2, QMC::AccessPublic, QMetaType::Void),
-        // Signal 'subagentSelected'
-        QtMocHelpers::SignalData<void(const QString &)>(14, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 8 },
-        }}),
-        // Signal 'mainAgentRenamed'
-        QtMocHelpers::SignalData<void(const QString &)>(15, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 10 },
+            { QMetaType::QString, 4 }, { QMetaType::QString, 8 },
         }}),
         // Signal 'mainAgentRoleChanged'
-        QtMocHelpers::SignalData<void(const QString &)>(16, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 12 },
+        QtMocHelpers::SignalData<void(const QString &)>(10, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 11 },
         }}),
-        // Signal 'appCredentialsChanged'
-        QtMocHelpers::SignalData<void(const QString &, const QString &)>(17, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 18 }, { QMetaType::QString, 19 },
+        // Signal 'subagentRoleChanged'
+        QtMocHelpers::SignalData<void(const QString &, const QString &)>(12, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 4 }, { QMetaType::QString, 11 },
+        }}),
+        // Signal 'messageSubmitted'
+        QtMocHelpers::SignalData<void(const QString &, const QString &, const QString &)>(13, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 14 }, { QMetaType::QString, 15 }, { QMetaType::QString, 16 },
+        }}),
+        // Signal 'appTelegramTokenChanged'
+        QtMocHelpers::SignalData<void(const QString &)>(17, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 18 },
+        }}),
+        // Signal 'appAiKeyChanged'
+        QtMocHelpers::SignalData<void(const QString &)>(19, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 20 },
+        }}),
+        // Signal 'appAiModelChanged'
+        QtMocHelpers::SignalData<void(const QString &)>(21, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 22 },
+        }}),
+        // Slot 'handleAgentReplyForUI'
+        QtMocHelpers::SlotData<void(qint64, const QList<DelayedMessage> &)>(23, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::LongLong, 24 }, { 0x80000000 | 25, 26 },
+        }}),
+        // Slot 'handleThinkingContext'
+        QtMocHelpers::SlotData<void(const QString &, const QString &)>(27, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::QString, 28 }, { QMetaType::QString, 29 },
         }}),
         // Slot 'handleSendClicked'
-        QtMocHelpers::SlotData<void()>(20, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(30, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'updateUptime'
-        QtMocHelpers::SlotData<void()>(21, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'refreshTokenStatsCards'
-        QtMocHelpers::SlotData<void()>(22, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'addLogEntryToUi'
-        QtMocHelpers::SlotData<void(const CallLog::Entry &)>(23, 2, QMC::AccessPrivate, QMetaType::Void, {{
-            { 0x80000000 | 24, 25 },
+        QtMocHelpers::SlotData<void()>(31, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'showSettings'
+        QtMocHelpers::SlotData<void()>(32, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'showMainView'
+        QtMocHelpers::SlotData<void()>(33, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'selectMainAgent'
+        QtMocHelpers::SlotData<void()>(34, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'selectSubagent'
+        QtMocHelpers::SlotData<void(const QString &)>(35, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::QString, 4 },
         }}),
+        // Slot 'refreshAgentsFromDisk'
+        QtMocHelpers::SlotData<void()>(36, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'toggleAgentListCollapsed'
+        QtMocHelpers::SlotData<void()>(37, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'openBackgroundPicker'
+        QtMocHelpers::SlotData<void()>(38, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'openThemeCreator'
+        QtMocHelpers::SlotData<void(const QString &)>(39, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::QString, 40 },
+        }}),
+        // Slot 'openAppSettings'
+        QtMocHelpers::SlotData<void()>(41, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'openMainAgentSettings'
+        QtMocHelpers::SlotData<void()>(42, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'openSubagentSettings'
+        QtMocHelpers::SlotData<void(const QString &)>(43, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::QString, 4 },
+        }}),
+        // Slot 'refreshWorkflow'
+        QtMocHelpers::SlotData<void()>(44, 2, QMC::AccessPrivate, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -799,43 +880,61 @@ void MainWindow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
     auto *_t = static_cast<MainWindow *>(_o);
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
-        case 0: _t->messageSubmitted((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[3]))); break;
-        case 1: _t->addSubagentRequested(); break;
-        case 2: _t->subagentRemoveRequested((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
-        case 3: _t->subagentRenamed((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2]))); break;
-        case 4: _t->subagentRoleChanged((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2]))); break;
-        case 5: _t->mainAgentSelected(); break;
-        case 6: _t->subagentSelected((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
-        case 7: _t->mainAgentRenamed((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
-        case 8: _t->mainAgentRoleChanged((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
-        case 9: _t->appCredentialsChanged((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2]))); break;
-        case 10: _t->handleSendClicked(); break;
-        case 11: _t->updateUptime(); break;
-        case 12: _t->refreshTokenStatsCards(); break;
-        case 13: _t->addLogEntryToUi((*reinterpret_cast<std::add_pointer_t<CallLog::Entry>>(_a[1]))); break;
+        case 0: _t->mainAgentSelected(); break;
+        case 1: _t->subagentSelected((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 2: _t->addSubagentRequested(); break;
+        case 3: _t->subagentRemoveRequested((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 4: _t->mainAgentRenamed((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 5: _t->subagentRenamed((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2]))); break;
+        case 6: _t->mainAgentRoleChanged((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 7: _t->subagentRoleChanged((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2]))); break;
+        case 8: _t->messageSubmitted((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[3]))); break;
+        case 9: _t->appTelegramTokenChanged((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 10: _t->appAiKeyChanged((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 11: _t->appAiModelChanged((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 12: _t->handleAgentReplyForUI((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QList<DelayedMessage>>>(_a[2]))); break;
+        case 13: _t->handleThinkingContext((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2]))); break;
+        case 14: _t->handleSendClicked(); break;
+        case 15: _t->updateUptime(); break;
+        case 16: _t->showSettings(); break;
+        case 17: _t->showMainView(); break;
+        case 18: _t->selectMainAgent(); break;
+        case 19: _t->selectSubagent((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 20: _t->refreshAgentsFromDisk(); break;
+        case 21: _t->toggleAgentListCollapsed(); break;
+        case 22: _t->openBackgroundPicker(); break;
+        case 23: _t->openThemeCreator((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 24: _t->openAppSettings(); break;
+        case 25: _t->openMainAgentSettings(); break;
+        case 26: _t->openSubagentSettings((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 27: _t->refreshWorkflow(); break;
         default: ;
         }
     }
     if (_c == QMetaObject::IndexOfMethod) {
-        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)(const QString & , const QString & , const QString & )>(_a, &MainWindow::messageSubmitted, 0))
+        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)()>(_a, &MainWindow::mainAgentSelected, 0))
             return;
-        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)()>(_a, &MainWindow::addSubagentRequested, 1))
+        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)(const QString & )>(_a, &MainWindow::subagentSelected, 1))
             return;
-        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)(const QString & )>(_a, &MainWindow::subagentRemoveRequested, 2))
+        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)()>(_a, &MainWindow::addSubagentRequested, 2))
             return;
-        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)(const QString & , const QString & )>(_a, &MainWindow::subagentRenamed, 3))
+        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)(const QString & )>(_a, &MainWindow::subagentRemoveRequested, 3))
             return;
-        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)(const QString & , const QString & )>(_a, &MainWindow::subagentRoleChanged, 4))
+        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)(const QString & )>(_a, &MainWindow::mainAgentRenamed, 4))
             return;
-        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)()>(_a, &MainWindow::mainAgentSelected, 5))
+        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)(const QString & , const QString & )>(_a, &MainWindow::subagentRenamed, 5))
             return;
-        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)(const QString & )>(_a, &MainWindow::subagentSelected, 6))
+        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)(const QString & )>(_a, &MainWindow::mainAgentRoleChanged, 6))
             return;
-        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)(const QString & )>(_a, &MainWindow::mainAgentRenamed, 7))
+        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)(const QString & , const QString & )>(_a, &MainWindow::subagentRoleChanged, 7))
             return;
-        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)(const QString & )>(_a, &MainWindow::mainAgentRoleChanged, 8))
+        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)(const QString & , const QString & , const QString & )>(_a, &MainWindow::messageSubmitted, 8))
             return;
-        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)(const QString & , const QString & )>(_a, &MainWindow::appCredentialsChanged, 9))
+        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)(const QString & )>(_a, &MainWindow::appTelegramTokenChanged, 9))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)(const QString & )>(_a, &MainWindow::appAiKeyChanged, 10))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)(const QString & )>(_a, &MainWindow::appAiModelChanged, 11))
             return;
     }
 }
@@ -859,75 +958,87 @@ int MainWindow::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 14)
+        if (_id < 28)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 14;
+        _id -= 28;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 14)
+        if (_id < 28)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 14;
+        _id -= 28;
     }
     return _id;
 }
 
 // SIGNAL 0
-void MainWindow::messageSubmitted(const QString & _t1, const QString & _t2, const QString & _t3)
+void MainWindow::mainAgentSelected()
 {
-    QMetaObject::activate<void>(this, &staticMetaObject, 0, nullptr, _t1, _t2, _t3);
+    QMetaObject::activate(this, &staticMetaObject, 0, nullptr);
 }
 
 // SIGNAL 1
-void MainWindow::addSubagentRequested()
+void MainWindow::subagentSelected(const QString & _t1)
 {
-    QMetaObject::activate(this, &staticMetaObject, 1, nullptr);
+    QMetaObject::activate<void>(this, &staticMetaObject, 1, nullptr, _t1);
 }
 
 // SIGNAL 2
-void MainWindow::subagentRemoveRequested(const QString & _t1)
+void MainWindow::addSubagentRequested()
 {
-    QMetaObject::activate<void>(this, &staticMetaObject, 2, nullptr, _t1);
+    QMetaObject::activate(this, &staticMetaObject, 2, nullptr);
 }
 
 // SIGNAL 3
-void MainWindow::subagentRenamed(const QString & _t1, const QString & _t2)
+void MainWindow::subagentRemoveRequested(const QString & _t1)
 {
-    QMetaObject::activate<void>(this, &staticMetaObject, 3, nullptr, _t1, _t2);
+    QMetaObject::activate<void>(this, &staticMetaObject, 3, nullptr, _t1);
 }
 
 // SIGNAL 4
-void MainWindow::subagentRoleChanged(const QString & _t1, const QString & _t2)
+void MainWindow::mainAgentRenamed(const QString & _t1)
 {
-    QMetaObject::activate<void>(this, &staticMetaObject, 4, nullptr, _t1, _t2);
+    QMetaObject::activate<void>(this, &staticMetaObject, 4, nullptr, _t1);
 }
 
 // SIGNAL 5
-void MainWindow::mainAgentSelected()
+void MainWindow::subagentRenamed(const QString & _t1, const QString & _t2)
 {
-    QMetaObject::activate(this, &staticMetaObject, 5, nullptr);
+    QMetaObject::activate<void>(this, &staticMetaObject, 5, nullptr, _t1, _t2);
 }
 
 // SIGNAL 6
-void MainWindow::subagentSelected(const QString & _t1)
+void MainWindow::mainAgentRoleChanged(const QString & _t1)
 {
     QMetaObject::activate<void>(this, &staticMetaObject, 6, nullptr, _t1);
 }
 
 // SIGNAL 7
-void MainWindow::mainAgentRenamed(const QString & _t1)
+void MainWindow::subagentRoleChanged(const QString & _t1, const QString & _t2)
 {
-    QMetaObject::activate<void>(this, &staticMetaObject, 7, nullptr, _t1);
+    QMetaObject::activate<void>(this, &staticMetaObject, 7, nullptr, _t1, _t2);
 }
 
 // SIGNAL 8
-void MainWindow::mainAgentRoleChanged(const QString & _t1)
+void MainWindow::messageSubmitted(const QString & _t1, const QString & _t2, const QString & _t3)
 {
-    QMetaObject::activate<void>(this, &staticMetaObject, 8, nullptr, _t1);
+    QMetaObject::activate<void>(this, &staticMetaObject, 8, nullptr, _t1, _t2, _t3);
 }
 
 // SIGNAL 9
-void MainWindow::appCredentialsChanged(const QString & _t1, const QString & _t2)
+void MainWindow::appTelegramTokenChanged(const QString & _t1)
 {
-    QMetaObject::activate<void>(this, &staticMetaObject, 9, nullptr, _t1, _t2);
+    QMetaObject::activate<void>(this, &staticMetaObject, 9, nullptr, _t1);
+}
+
+// SIGNAL 10
+void MainWindow::appAiKeyChanged(const QString & _t1)
+{
+    QMetaObject::activate<void>(this, &staticMetaObject, 10, nullptr, _t1);
+}
+
+// SIGNAL 11
+void MainWindow::appAiModelChanged(const QString & _t1)
+{
+    QMetaObject::activate<void>(this, &staticMetaObject, 11, nullptr, _t1);
 }
 QT_WARNING_POP

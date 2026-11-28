@@ -10,26 +10,33 @@ DEFINES += APP_SRC_DIR=\\\"$$PWD\\\"
 
 SOURCES += \
     agents.cpp \
-    calllog.cpp \
+    aimanager.cpp \
+    aiprovider.cpp \
     filemanager.cpp \
     jsonparser.cpp \
     main.cpp \
     mainwindow.cpp \
     phonenumber.cpp \
     requests.cpp \
+    skillmanager.cpp \
+    telegramaccountclient.cpp \
     tgbot.cpp \
-    tokenstats.cpp
+    workflowcanvas.cpp
 
 HEADERS += \
     agents.h \
-    calllog.h \
+    aimanager.h \
+    aiprovider.h \
     filemanager.h \
     jsonparser.h \
+    liquidglass.h \
     mainwindow.h \
     phonenumber.h \
     requests.h \
+    skillmanager.h \
+    telegramaccountclient.h \
     tgbot.h \
-    tokenstats.h
+    workflowcanvas.h
 
 FORMS += \
     mainwindow.ui

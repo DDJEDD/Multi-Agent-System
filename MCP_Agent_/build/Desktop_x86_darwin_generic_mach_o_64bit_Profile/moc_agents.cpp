@@ -45,15 +45,20 @@ template <> constexpr inline auto agents::qt_create_metaobjectdata<qt_meta_tag_Z
         "chatId",
         "QList<DelayedMessage>",
         "messages",
+        "requestThinkingContext",
+        "type",
+        "message",
         "requestSendPhoto",
         "photoUrl",
         "caption",
         "requestSendSticker",
         "stickerId",
-        "requestReqAgent",
-        "userText",
-        "agentName",
-        "imageData"
+        "requestError",
+        "ErrorType",
+        "ErrorMsg",
+        "requestMessageToUI",
+        "requestSendMessagesToUIDelayed",
+        "delayedMsgs"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -61,21 +66,29 @@ template <> constexpr inline auto agents::qt_create_metaobjectdata<qt_meta_tag_Z
         QtMocHelpers::SignalData<void(qint64, const QList<DelayedMessage> &)>(1, 2, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::LongLong, 3 }, { 0x80000000 | 4, 5 },
         }}),
+        // Signal 'requestThinkingContext'
+        QtMocHelpers::SignalData<void(const QString &, const QString &)>(6, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 7 }, { QMetaType::QString, 8 },
+        }}),
         // Signal 'requestSendPhoto'
-        QtMocHelpers::SignalData<void(qint64, const QString &, const QString &)>(6, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::LongLong, 3 }, { QMetaType::QString, 7 }, { QMetaType::QString, 8 },
+        QtMocHelpers::SignalData<void(qint64, const QString &, const QString &)>(9, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::LongLong, 3 }, { QMetaType::QString, 10 }, { QMetaType::QString, 11 },
         }}),
         // Signal 'requestSendSticker'
-        QtMocHelpers::SignalData<void(qint64, const QString &)>(9, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::LongLong, 3 }, { QMetaType::QString, 10 },
+        QtMocHelpers::SignalData<void(qint64, const QString &)>(12, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::LongLong, 3 }, { QMetaType::QString, 13 },
         }}),
-        // Signal 'requestReqAgent'
-        QtMocHelpers::SignalData<void(const QString &, qint64, const QString &, const QByteArray &)>(11, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 12 }, { QMetaType::LongLong, 3 }, { QMetaType::QString, 13 }, { QMetaType::QByteArray, 14 },
+        // Signal 'requestError'
+        QtMocHelpers::SignalData<void(const QString &, const QString &)>(14, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 15 }, { QMetaType::QString, 16 },
         }}),
-        // Signal 'requestReqAgent'
-        QtMocHelpers::SignalData<void(const QString &, qint64, const QString &)>(11, 2, QMC::AccessPublic | QMC::MethodCloned, QMetaType::Void, {{
-            { QMetaType::QString, 12 }, { QMetaType::LongLong, 3 }, { QMetaType::QString, 13 },
+        // Signal 'requestMessageToUI'
+        QtMocHelpers::SignalData<void(const QList<DelayedMessage> &)>(17, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { 0x80000000 | 4, 5 },
+        }}),
+        // Signal 'requestSendMessagesToUIDelayed'
+        QtMocHelpers::SignalData<void(qint64, const QList<DelayedMessage>)>(18, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::LongLong, 3 }, { 0x80000000 | 4, 19 },
         }}),
     };
     QtMocHelpers::UintData qt_properties {
@@ -101,21 +114,29 @@ void agents::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
         case 0: _t->requestSendMessagesDelayed((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QList<DelayedMessage>>>(_a[2]))); break;
-        case 1: _t->requestSendPhoto((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[3]))); break;
-        case 2: _t->requestSendSticker((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2]))); break;
-        case 3: _t->requestReqAgent((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<qint64>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<QByteArray>>(_a[4]))); break;
-        case 4: _t->requestReqAgent((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<qint64>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[3]))); break;
+        case 1: _t->requestThinkingContext((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2]))); break;
+        case 2: _t->requestSendPhoto((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[3]))); break;
+        case 3: _t->requestSendSticker((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2]))); break;
+        case 4: _t->requestError((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2]))); break;
+        case 5: _t->requestMessageToUI((*reinterpret_cast<std::add_pointer_t<QList<DelayedMessage>>>(_a[1]))); break;
+        case 6: _t->requestSendMessagesToUIDelayed((*reinterpret_cast<std::add_pointer_t<qint64>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QList<DelayedMessage>>>(_a[2]))); break;
         default: ;
         }
     }
     if (_c == QMetaObject::IndexOfMethod) {
         if (QtMocHelpers::indexOfMethod<void (agents::*)(qint64 , const QList<DelayedMessage> & )>(_a, &agents::requestSendMessagesDelayed, 0))
             return;
-        if (QtMocHelpers::indexOfMethod<void (agents::*)(qint64 , const QString & , const QString & )>(_a, &agents::requestSendPhoto, 1))
+        if (QtMocHelpers::indexOfMethod<void (agents::*)(const QString & , const QString & )>(_a, &agents::requestThinkingContext, 1))
             return;
-        if (QtMocHelpers::indexOfMethod<void (agents::*)(qint64 , const QString & )>(_a, &agents::requestSendSticker, 2))
+        if (QtMocHelpers::indexOfMethod<void (agents::*)(qint64 , const QString & , const QString & )>(_a, &agents::requestSendPhoto, 2))
             return;
-        if (QtMocHelpers::indexOfMethod<void (agents::*)(const QString & , qint64 , const QString & , const QByteArray & )>(_a, &agents::requestReqAgent, 3))
+        if (QtMocHelpers::indexOfMethod<void (agents::*)(qint64 , const QString & )>(_a, &agents::requestSendSticker, 3))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (agents::*)(const QString & , const QString & )>(_a, &agents::requestError, 4))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (agents::*)(const QList<DelayedMessage> & )>(_a, &agents::requestMessageToUI, 5))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (agents::*)(qint64 , const QList<DelayedMessage> )>(_a, &agents::requestSendMessagesToUIDelayed, 6))
             return;
     }
 }
@@ -139,14 +160,14 @@ int agents::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 5)
+        if (_id < 7)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 5;
+        _id -= 7;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 5)
+        if (_id < 7)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 5;
+        _id -= 7;
     }
     return _id;
 }
@@ -158,20 +179,38 @@ void agents::requestSendMessagesDelayed(qint64 _t1, const QList<DelayedMessage> 
 }
 
 // SIGNAL 1
-void agents::requestSendPhoto(qint64 _t1, const QString & _t2, const QString & _t3)
+void agents::requestThinkingContext(const QString & _t1, const QString & _t2)
 {
-    QMetaObject::activate<void>(this, &staticMetaObject, 1, nullptr, _t1, _t2, _t3);
+    QMetaObject::activate<void>(this, &staticMetaObject, 1, nullptr, _t1, _t2);
 }
 
 // SIGNAL 2
-void agents::requestSendSticker(qint64 _t1, const QString & _t2)
+void agents::requestSendPhoto(qint64 _t1, const QString & _t2, const QString & _t3)
 {
-    QMetaObject::activate<void>(this, &staticMetaObject, 2, nullptr, _t1, _t2);
+    QMetaObject::activate<void>(this, &staticMetaObject, 2, nullptr, _t1, _t2, _t3);
 }
 
 // SIGNAL 3
-void agents::requestReqAgent(const QString & _t1, qint64 _t2, const QString & _t3, const QByteArray & _t4)
+void agents::requestSendSticker(qint64 _t1, const QString & _t2)
 {
-    QMetaObject::activate<void>(this, &staticMetaObject, 3, nullptr, _t1, _t2, _t3, _t4);
+    QMetaObject::activate<void>(this, &staticMetaObject, 3, nullptr, _t1, _t2);
+}
+
+// SIGNAL 4
+void agents::requestError(const QString & _t1, const QString & _t2)
+{
+    QMetaObject::activate<void>(this, &staticMetaObject, 4, nullptr, _t1, _t2);
+}
+
+// SIGNAL 5
+void agents::requestMessageToUI(const QList<DelayedMessage> & _t1)
+{
+    QMetaObject::activate<void>(this, &staticMetaObject, 5, nullptr, _t1);
+}
+
+// SIGNAL 6
+void agents::requestSendMessagesToUIDelayed(qint64 _t1, const QList<DelayedMessage> _t2)
+{
+    QMetaObject::activate<void>(this, &staticMetaObject, 6, nullptr, _t1, _t2);
 }
 QT_WARNING_POP

@@ -14,7 +14,7 @@ EQ            = =
 
 CC            = /Library/Developer/CommandLineTools/usr/bin/clang
 CXX           = /Library/Developer/CommandLineTools/usr/bin/clang++
-DEFINES       = -DAPP_SRC_DIR=\"/Users/worker/Documents/GitHub/MCP-Agent/MCP_Agent_\" -DQT_QML_DEBUG -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB
+DEFINES       = -DAPP_SRC_DIR=\"/Users/worker/Multi-Agent-System-1/MCP_Agent_\" -DQT_QML_DEBUG -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB
 CFLAGS        = -pipe -O2 -g $(EXPORT_ARCH_ARGS) -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mmacosx-version-min=14.0 -Wall -Wextra $(DEFINES)
 CXXFLAGS      = -pipe -stdlib=libc++ -O2 -g -std=gnu++1z $(EXPORT_ARCH_ARGS) -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mmacosx-version-min=14.0 -Wall -Wextra $(DEFINES)
 INCPATH       = -I../../../MCP_Agent_ -I. -I/opt/homebrew/lib/QtWidgets.framework/Headers -I/opt/homebrew/lib/QtGui.framework/Headers -I/opt/homebrew/lib/QtNetwork.framework/Headers -I/opt/homebrew/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework/Headers -I/opt/homebrew/share/qt/mkspecs/macx-clang -F/opt/homebrew/lib
@@ -37,7 +37,7 @@ MOVE          = mv -f
 TAR           = tar -cf
 COMPRESS      = gzip -9f
 DISTNAME      = MCP_Agent1.0.0
-DISTDIR = /Users/worker/Documents/GitHub/MCP-Agent/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/.tmp/MCP_Agent1.0.0
+DISTDIR = /Users/worker/Multi-Agent-System-1/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/.tmp/MCP_Agent1.0.0
 LINK          = /Library/Developer/CommandLineTools/usr/bin/clang++
 LFLAGS        = -stdlib=libc++ -headerpad_max_install_names $(EXPORT_ARCH_ARGS) -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mmacosx-version-min=14.0 -Wl,-rpath,@executable_path/../Frameworks -Wl,-rpath,/opt/homebrew/lib
 LIBS          = $(SUBLIBS) -F/opt/homebrew/lib -framework QtWidgets -framework QtGui -framework AppKit -framework ImageIO -framework Metal -framework QtNetwork -framework QtCore -framework IOKit -framework DiskArbitration -framework UniformTypeIdentifiers -framework OpenGL   
@@ -53,34 +53,46 @@ OBJECTS_DIR   = ./
 ####### Files
 
 SOURCES       = ../../agents.cpp \
-		../../calllog.cpp \
+		../../aimanager.cpp \
+		../../aiprovider.cpp \
 		../../filemanager.cpp \
 		../../jsonparser.cpp \
 		../../main.cpp \
 		../../mainwindow.cpp \
 		../../phonenumber.cpp \
 		../../requests.cpp \
+		../../skillmanager.cpp \
+		../../telegramaccountclient.cpp \
 		../../tgbot.cpp \
-		../../tokenstats.cpp moc_agents.cpp \
-		moc_calllog.cpp \
+		../../workflowcanvas.cpp moc_agents.cpp \
+		moc_aimanager.cpp \
 		moc_mainwindow.cpp \
+		moc_phonenumber.cpp \
+		moc_skillmanager.cpp \
+		moc_telegramaccountclient.cpp \
 		moc_tgbot.cpp \
-		moc_tokenstats.cpp
+		moc_workflowcanvas.cpp
 OBJECTS       = agents.o \
-		calllog.o \
+		aimanager.o \
+		aiprovider.o \
 		filemanager.o \
 		jsonparser.o \
 		main.o \
 		mainwindow.o \
 		phonenumber.o \
 		requests.o \
+		skillmanager.o \
+		telegramaccountclient.o \
 		tgbot.o \
-		tokenstats.o \
+		workflowcanvas.o \
 		moc_agents.o \
-		moc_calllog.o \
+		moc_aimanager.o \
 		moc_mainwindow.o \
+		moc_phonenumber.o \
+		moc_skillmanager.o \
+		moc_telegramaccountclient.o \
 		moc_tgbot.o \
-		moc_tokenstats.o
+		moc_workflowcanvas.o
 DIST          = ../../prompt.md \
 		/opt/homebrew/share/qt/mkspecs/features/spec_pre.prf \
 		/opt/homebrew/share/qt/mkspecs/features/device_config.prf \
@@ -426,7 +438,6 @@ DIST          = ../../prompt.md \
 		/opt/homebrew/share/qt/mkspecs/features/qt_config.prf \
 		/opt/homebrew/share/qt/mkspecs/macx-clang/qmake.conf \
 		/opt/homebrew/share/qt/mkspecs/features/spec_post.prf \
-		../../.qmake.stash \
 		/opt/homebrew/share/qt/mkspecs/features/exclusive_builds.prf \
 		/opt/homebrew/share/qt/mkspecs/features/mac/sdk.prf \
 		/opt/homebrew/share/qt/mkspecs/features/toolchain.prf \
@@ -460,23 +471,30 @@ DIST          = ../../prompt.md \
 		/opt/homebrew/share/qt/mkspecs/features/yacc.prf \
 		/opt/homebrew/share/qt/mkspecs/features/lex.prf \
 		../../../../MCP_Agent.pro ../../agents.h \
-		../../calllog.h \
+		../../aimanager.h \
+		../../aiprovider.h \
 		../../filemanager.h \
 		../../jsonparser.h \
+		../../liquidglass.h \
 		../../mainwindow.h \
 		../../phonenumber.h \
 		../../requests.h \
+		../../skillmanager.h \
+		../../telegramaccountclient.h \
 		../../tgbot.h \
-		../../tokenstats.h ../../agents.cpp \
-		../../calllog.cpp \
+		../../workflowcanvas.h ../../agents.cpp \
+		../../aimanager.cpp \
+		../../aiprovider.cpp \
 		../../filemanager.cpp \
 		../../jsonparser.cpp \
 		../../main.cpp \
 		../../mainwindow.cpp \
 		../../phonenumber.cpp \
 		../../requests.cpp \
+		../../skillmanager.cpp \
+		../../telegramaccountclient.cpp \
 		../../tgbot.cpp \
-		../../tokenstats.cpp
+		../../workflowcanvas.cpp
 QMAKE_TARGET  = MCP_Agent
 DESTDIR       = 
 TARGET        = MCP_Agent.app/Contents/MacOS/MCP_Agent
@@ -485,12 +503,12 @@ TARGET        = MCP_Agent.app/Contents/MacOS/MCP_Agent
 EXPORT_QMAKE_MAC_SDK = macosx
 EXPORT_QMAKE_MAC_SDK_VERSION = 26.5
 EXPORT_QMAKE_XCODE_DEVELOPER_PATH = /Library/Developer/CommandLineTools
-EXPORT__QMAKE_STASH_ = /Users/worker/Documents/GitHub/MCP-Agent/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/.qmake.stash
+EXPORT__QMAKE_STASH_ = 
 EXPORT_VALID_ARCHS = arm64
 EXPORT_DEFAULT_ARCHS = arm64
 EXPORT_ARCHS = $(filter $(EXPORT_VALID_ARCHS), $(if $(ARCHS), $(ARCHS), $(if $(EXPORT_DEFAULT_ARCHS), $(EXPORT_DEFAULT_ARCHS), $(EXPORT_VALID_ARCHS))))
 EXPORT_ARCH_ARGS = $(foreach arch, $(if $(EXPORT_ARCHS), $(EXPORT_ARCHS), $(EXPORT_VALID_ARCHS)), -arch $(arch))
-EXPORT__PRO_FILE_ = /Users/worker/Documents/GitHub/MCP-Agent/MCP_Agent_/MCP_Agent.pro
+EXPORT__PRO_FILE_ = /Users/worker/Multi-Agent-System-1/MCP_Agent_/MCP_Agent.pro
 
 
 include /opt/homebrew/share/qt/mkspecs/features/mac/sdk.mk
@@ -500,7 +518,7 @@ first: all
 MCP_Agent.app/Contents/MacOS/MCP_Agent: ui_mainwindow.h $(OBJECTS)  
 	@test -d MCP_Agent.app/Contents/MacOS/ || mkdir -p MCP_Agent.app/Contents/MacOS/
 	$(LINK) $(LFLAGS) -o $(TARGET)  $(OBJECTS) $(OBJCOMP) $(LIBS)
-	mkdir -p /Users/worker/Documents/GitHub/MCP-Agent/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/MCP_Agent.app.dSYM/Contents/Resources/DWARF && dsymutil MCP_Agent.app/Contents/MacOS/MCP_Agent --flat -o MCP_Agent.app.dSYM/Contents/Resources/DWARF/MCP_Agent && strip -S MCP_Agent.app/Contents/MacOS/MCP_Agent
+	mkdir -p /Users/worker/Multi-Agent-System-1/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/MCP_Agent.app.dSYM/Contents/Resources/DWARF && dsymutil MCP_Agent.app/Contents/MacOS/MCP_Agent --flat -o MCP_Agent.app.dSYM/Contents/Resources/DWARF/MCP_Agent && strip -S MCP_Agent.app/Contents/MacOS/MCP_Agent
 
 Makefile: ../../MCP_Agent.pro /opt/homebrew/share/qt/mkspecs/macx-clang/qmake.conf /opt/homebrew/share/qt/mkspecs/features/spec_pre.prf \
 		/opt/homebrew/share/qt/mkspecs/features/device_config.prf \
@@ -846,7 +864,6 @@ Makefile: ../../MCP_Agent.pro /opt/homebrew/share/qt/mkspecs/macx-clang/qmake.co
 		/opt/homebrew/share/qt/mkspecs/features/qt_config.prf \
 		/opt/homebrew/share/qt/mkspecs/macx-clang/qmake.conf \
 		/opt/homebrew/share/qt/mkspecs/features/spec_post.prf \
-		.qmake.stash \
 		/opt/homebrew/share/qt/mkspecs/features/exclusive_builds.prf \
 		/opt/homebrew/share/qt/mkspecs/features/mac/sdk.prf \
 		/opt/homebrew/share/qt/mkspecs/features/toolchain.prf \
@@ -1230,7 +1247,6 @@ Makefile: ../../MCP_Agent.pro /opt/homebrew/share/qt/mkspecs/macx-clang/qmake.co
 /opt/homebrew/share/qt/mkspecs/features/qt_config.prf:
 /opt/homebrew/share/qt/mkspecs/macx-clang/qmake.conf:
 /opt/homebrew/share/qt/mkspecs/features/spec_post.prf:
-.qmake.stash:
 /opt/homebrew/share/qt/mkspecs/features/exclusive_builds.prf:
 /opt/homebrew/share/qt/mkspecs/features/mac/sdk.prf:
 /opt/homebrew/share/qt/mkspecs/features/toolchain.prf:
@@ -1294,8 +1310,8 @@ distdir: FORCE
 	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
 	$(COPY_FILE) --parents /opt/homebrew/share/qt/mkspecs/features/data/dummy.cpp $(DISTDIR)/
-	$(COPY_FILE) --parents ../../agents.h ../../calllog.h ../../filemanager.h ../../jsonparser.h ../../mainwindow.h ../../phonenumber.h ../../requests.h ../../tgbot.h ../../tokenstats.h $(DISTDIR)/
-	$(COPY_FILE) --parents ../../agents.cpp ../../calllog.cpp ../../filemanager.cpp ../../jsonparser.cpp ../../main.cpp ../../mainwindow.cpp ../../phonenumber.cpp ../../requests.cpp ../../tgbot.cpp ../../tokenstats.cpp $(DISTDIR)/
+	$(COPY_FILE) --parents ../../agents.h ../../aimanager.h ../../aiprovider.h ../../filemanager.h ../../jsonparser.h ../../liquidglass.h ../../mainwindow.h ../../phonenumber.h ../../requests.h ../../skillmanager.h ../../telegramaccountclient.h ../../tgbot.h ../../workflowcanvas.h $(DISTDIR)/
+	$(COPY_FILE) --parents ../../agents.cpp ../../aimanager.cpp ../../aiprovider.cpp ../../filemanager.cpp ../../jsonparser.cpp ../../main.cpp ../../mainwindow.cpp ../../phonenumber.cpp ../../requests.cpp ../../skillmanager.cpp ../../telegramaccountclient.cpp ../../tgbot.cpp ../../workflowcanvas.cpp $(DISTDIR)/
 	$(COPY_FILE) --parents ../../mainwindow.ui $(DISTDIR)/
 
 
@@ -1306,7 +1322,7 @@ clean: compiler_clean
 
 distclean: clean 
 	-$(DEL_FILE) -r MCP_Agent.app
-	-$(DEL_FILE) /Users/worker/Documents/GitHub/MCP-Agent/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/MCP_Agent.app.dSYM/Contents/Resources/DWARF/MCP_Agent .qmake.stash /Users/worker/Documents/GitHub/MCP-Agent/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/MCP_Agent.app.dSYM/Contents/Info.plist
+	-$(DEL_FILE) /Users/worker/Multi-Agent-System-1/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/MCP_Agent.app.dSYM/Contents/Resources/DWARF/MCP_Agent /Users/worker/Multi-Agent-System-1/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/MCP_Agent.app.dSYM/Contents/Info.plist
 	-$(DEL_FILE) Makefile
 
 
@@ -1331,51 +1347,116 @@ compiler_moc_predefs_clean:
 moc_predefs.h: /opt/homebrew/share/qt/mkspecs/features/data/dummy.cpp
 	/Library/Developer/CommandLineTools/usr/bin/clang++ -pipe -stdlib=libc++ -O2 -g -std=gnu++1z $(EXPORT_ARCH_ARGS) -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mmacosx-version-min=14.0 -Wall -Wextra -dM -E -o moc_predefs.h /opt/homebrew/share/qt/mkspecs/features/data/dummy.cpp
 
-compiler_moc_header_make_all: moc_agents.cpp moc_calllog.cpp moc_mainwindow.cpp moc_tgbot.cpp moc_tokenstats.cpp
+compiler_moc_header_make_all: moc_agents.cpp moc_aimanager.cpp moc_mainwindow.cpp moc_phonenumber.cpp moc_skillmanager.cpp moc_telegramaccountclient.cpp moc_tgbot.cpp moc_workflowcanvas.cpp
 compiler_moc_header_clean:
-	-$(DEL_FILE) moc_agents.cpp moc_calllog.cpp moc_mainwindow.cpp moc_tgbot.cpp moc_tokenstats.cpp
+	-$(DEL_FILE) moc_agents.cpp moc_aimanager.cpp moc_mainwindow.cpp moc_phonenumber.cpp moc_skillmanager.cpp moc_telegramaccountclient.cpp moc_tgbot.cpp moc_workflowcanvas.cpp
 moc_agents.cpp: ../../agents.h \
-		/opt/homebrew/lib/QtCore.framework/Headers/QString \
-		/opt/homebrew/lib/QtCore.framework/Headers/QObject \
-		../../jsonparser.h \
-		/opt/homebrew/lib/QtCore.framework/Headers/QList \
+		/opt/homebrew/lib/QtCore.framework/Headers/QByteArray \
+		/opt/homebrew/lib/QtCore.framework/Headers/QHash \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonArray \
 		/opt/homebrew/lib/QtCore.framework/Headers/QJsonObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QList \
+		/opt/homebrew/lib/QtCore.framework/Headers/QObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QPair \
+		/opt/homebrew/lib/QtCore.framework/Headers/QSet \
+		/opt/homebrew/lib/QtCore.framework/Headers/QString \
+		/opt/homebrew/lib/QtCore.framework/Headers/QStringList \
+		/opt/homebrew/lib/QtCore.framework/Headers/QVariantMap \
+		../../jsonparser.h \
 		../../phonenumber.h \
 		/opt/homebrew/lib/QtCore.framework/Headers/QMap \
+		/opt/homebrew/lib/QtCore.framework/Headers/QVariant \
+		../../skillmanager.h \
+		../../telegramaccountclient.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QTimer \
+		../../aimanager.h \
+		../../aiprovider.h \
 		moc_predefs.h \
 		/opt/homebrew/share/qt/libexec/moc
-	/opt/homebrew/share/qt/libexec/moc $(DEFINES) --include /Users/worker/Documents/GitHub/MCP-Agent/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/moc_predefs.h -I/opt/homebrew/share/qt/mkspecs/macx-clang -I/Users/worker/Documents/GitHub/MCP-Agent/MCP_Agent_ -I/opt/homebrew/lib/QtWidgets.framework/Headers -I/opt/homebrew/lib/QtGui.framework/Headers -I/opt/homebrew/lib/QtNetwork.framework/Headers -I/opt/homebrew/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/21/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/opt/homebrew/lib ../../agents.h -o moc_agents.cpp
+	/opt/homebrew/share/qt/libexec/moc $(DEFINES) --include /Users/worker/Multi-Agent-System-1/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/moc_predefs.h -I/opt/homebrew/share/qt/mkspecs/macx-clang -I/Users/worker/Multi-Agent-System-1/MCP_Agent_ -I/opt/homebrew/lib/QtWidgets.framework/Headers -I/opt/homebrew/lib/QtGui.framework/Headers -I/opt/homebrew/lib/QtNetwork.framework/Headers -I/opt/homebrew/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/21/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/opt/homebrew/lib ../../agents.h -o moc_agents.cpp
 
-moc_calllog.cpp: ../../calllog.h \
+moc_aimanager.cpp: ../../aimanager.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QHash \
 		/opt/homebrew/lib/QtCore.framework/Headers/QObject \
-		/opt/homebrew/lib/QtCore.framework/Headers/QString \
-		/opt/homebrew/lib/QtCore.framework/Headers/QDateTime \
+		/opt/homebrew/lib/QtCore.framework/Headers/QStringList \
+		../../aiprovider.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QByteArray \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonObject \
 		/opt/homebrew/lib/QtCore.framework/Headers/QList \
+		/opt/homebrew/lib/QtCore.framework/Headers/QMap \
+		/opt/homebrew/lib/QtCore.framework/Headers/QString \
 		moc_predefs.h \
 		/opt/homebrew/share/qt/libexec/moc
-	/opt/homebrew/share/qt/libexec/moc $(DEFINES) --include /Users/worker/Documents/GitHub/MCP-Agent/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/moc_predefs.h -I/opt/homebrew/share/qt/mkspecs/macx-clang -I/Users/worker/Documents/GitHub/MCP-Agent/MCP_Agent_ -I/opt/homebrew/lib/QtWidgets.framework/Headers -I/opt/homebrew/lib/QtGui.framework/Headers -I/opt/homebrew/lib/QtNetwork.framework/Headers -I/opt/homebrew/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/21/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/opt/homebrew/lib ../../calllog.h -o moc_calllog.cpp
+	/opt/homebrew/share/qt/libexec/moc $(DEFINES) --include /Users/worker/Multi-Agent-System-1/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/moc_predefs.h -I/opt/homebrew/share/qt/mkspecs/macx-clang -I/Users/worker/Multi-Agent-System-1/MCP_Agent_ -I/opt/homebrew/lib/QtWidgets.framework/Headers -I/opt/homebrew/lib/QtGui.framework/Headers -I/opt/homebrew/lib/QtNetwork.framework/Headers -I/opt/homebrew/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/21/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/opt/homebrew/lib ../../aimanager.h -o moc_aimanager.cpp
 
 moc_mainwindow.cpp: ../../mainwindow.h \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QMainWindow \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QWidget \
+		/opt/homebrew/lib/QtCore.framework/Headers/QString \
+		/opt/homebrew/lib/QtCore.framework/Headers/QStringList \
 		/opt/homebrew/lib/QtCore.framework/Headers/QMap \
 		/opt/homebrew/lib/QtCore.framework/Headers/QList \
-		/opt/homebrew/lib/QtCore.framework/Headers/QString \
+		/opt/homebrew/lib/QtCore.framework/Headers/QSet \
+		/opt/homebrew/lib/QtCore.framework/Headers/QPointer \
 		/opt/homebrew/lib/QtCore.framework/Headers/QElapsedTimer \
-		/opt/homebrew/lib/QtCore.framework/Headers/QPropertyAnimation \
-		/opt/homebrew/lib/QtWidgets.framework/Headers/QFrame \
 		/opt/homebrew/lib/QtGui.framework/Headers/QPixmap \
-		/opt/homebrew/lib/QtWidgets.framework/Headers/QLabel \
+		/opt/homebrew/lib/QtGui.framework/Headers/QImage \
+		/opt/homebrew/lib/QtCore.framework/Headers/QSize \
+		/opt/homebrew/lib/QtCore.framework/Headers/QEvent \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QPushButton \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QLabel \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QFrame \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QLineEdit \
 		../../agents.h \
-		/opt/homebrew/lib/QtCore.framework/Headers/QObject \
-		../../jsonparser.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QByteArray \
+		/opt/homebrew/lib/QtCore.framework/Headers/QHash \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonArray \
 		/opt/homebrew/lib/QtCore.framework/Headers/QJsonObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QPair \
+		/opt/homebrew/lib/QtCore.framework/Headers/QVariantMap \
+		../../jsonparser.h \
 		../../phonenumber.h \
-		../../calllog.h \
-		/opt/homebrew/lib/QtCore.framework/Headers/QDateTime \
+		/opt/homebrew/lib/QtCore.framework/Headers/QVariant \
+		../../skillmanager.h \
+		../../telegramaccountclient.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QTimer \
+		../../aimanager.h \
+		../../aiprovider.h \
 		moc_predefs.h \
 		/opt/homebrew/share/qt/libexec/moc
-	/opt/homebrew/share/qt/libexec/moc $(DEFINES) --include /Users/worker/Documents/GitHub/MCP-Agent/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/moc_predefs.h -I/opt/homebrew/share/qt/mkspecs/macx-clang -I/Users/worker/Documents/GitHub/MCP-Agent/MCP_Agent_ -I/opt/homebrew/lib/QtWidgets.framework/Headers -I/opt/homebrew/lib/QtGui.framework/Headers -I/opt/homebrew/lib/QtNetwork.framework/Headers -I/opt/homebrew/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/21/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/opt/homebrew/lib ../../mainwindow.h -o moc_mainwindow.cpp
+	/opt/homebrew/share/qt/libexec/moc $(DEFINES) --include /Users/worker/Multi-Agent-System-1/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/moc_predefs.h -I/opt/homebrew/share/qt/mkspecs/macx-clang -I/Users/worker/Multi-Agent-System-1/MCP_Agent_ -I/opt/homebrew/lib/QtWidgets.framework/Headers -I/opt/homebrew/lib/QtGui.framework/Headers -I/opt/homebrew/lib/QtNetwork.framework/Headers -I/opt/homebrew/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/21/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/opt/homebrew/lib ../../mainwindow.h -o moc_mainwindow.cpp
+
+moc_phonenumber.cpp: ../../phonenumber.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QMap \
+		/opt/homebrew/lib/QtCore.framework/Headers/QHash \
+		/opt/homebrew/lib/QtCore.framework/Headers/QString \
+		/opt/homebrew/lib/QtCore.framework/Headers/QVariant \
+		moc_predefs.h \
+		/opt/homebrew/share/qt/libexec/moc
+	/opt/homebrew/share/qt/libexec/moc $(DEFINES) --include /Users/worker/Multi-Agent-System-1/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/moc_predefs.h -I/opt/homebrew/share/qt/mkspecs/macx-clang -I/Users/worker/Multi-Agent-System-1/MCP_Agent_ -I/opt/homebrew/lib/QtWidgets.framework/Headers -I/opt/homebrew/lib/QtGui.framework/Headers -I/opt/homebrew/lib/QtNetwork.framework/Headers -I/opt/homebrew/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/21/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/opt/homebrew/lib ../../phonenumber.h -o moc_phonenumber.cpp
+
+moc_skillmanager.cpp: ../../skillmanager.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QString \
+		/opt/homebrew/lib/QtCore.framework/Headers/QStringList \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QMap \
+		moc_predefs.h \
+		/opt/homebrew/share/qt/libexec/moc
+	/opt/homebrew/share/qt/libexec/moc $(DEFINES) --include /Users/worker/Multi-Agent-System-1/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/moc_predefs.h -I/opt/homebrew/share/qt/mkspecs/macx-clang -I/Users/worker/Multi-Agent-System-1/MCP_Agent_ -I/opt/homebrew/lib/QtWidgets.framework/Headers -I/opt/homebrew/lib/QtGui.framework/Headers -I/opt/homebrew/lib/QtNetwork.framework/Headers -I/opt/homebrew/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/21/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/opt/homebrew/lib ../../skillmanager.h -o moc_skillmanager.cpp
+
+moc_telegramaccountclient.cpp: ../../telegramaccountclient.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QHash \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonArray \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QString \
+		/opt/homebrew/lib/QtCore.framework/Headers/QTimer \
+		moc_predefs.h \
+		/opt/homebrew/share/qt/libexec/moc
+	/opt/homebrew/share/qt/libexec/moc $(DEFINES) --include /Users/worker/Multi-Agent-System-1/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/moc_predefs.h -I/opt/homebrew/share/qt/mkspecs/macx-clang -I/Users/worker/Multi-Agent-System-1/MCP_Agent_ -I/opt/homebrew/lib/QtWidgets.framework/Headers -I/opt/homebrew/lib/QtGui.framework/Headers -I/opt/homebrew/lib/QtNetwork.framework/Headers -I/opt/homebrew/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/21/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/opt/homebrew/lib ../../telegramaccountclient.h -o moc_telegramaccountclient.cpp
 
 moc_tgbot.cpp: ../../tgbot.h \
 		/opt/homebrew/lib/QtCore.framework/Headers/QCoreApplication \
@@ -1388,21 +1469,40 @@ moc_tgbot.cpp: ../../tgbot.h \
 		../../requests.h \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QApplication \
 		../../phonenumber.h \
-		/opt/homebrew/lib/QtCore.framework/Headers/QString \
 		/opt/homebrew/lib/QtCore.framework/Headers/QMap \
-		../../agents.h \
-		../../jsonparser.h \
-		/opt/homebrew/lib/QtCore.framework/Headers/QList \
-		moc_predefs.h \
-		/opt/homebrew/share/qt/libexec/moc
-	/opt/homebrew/share/qt/libexec/moc $(DEFINES) --include /Users/worker/Documents/GitHub/MCP-Agent/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/moc_predefs.h -I/opt/homebrew/share/qt/mkspecs/macx-clang -I/Users/worker/Documents/GitHub/MCP-Agent/MCP_Agent_ -I/opt/homebrew/lib/QtWidgets.framework/Headers -I/opt/homebrew/lib/QtGui.framework/Headers -I/opt/homebrew/lib/QtNetwork.framework/Headers -I/opt/homebrew/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/21/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/opt/homebrew/lib ../../tgbot.h -o moc_tgbot.cpp
-
-moc_tokenstats.cpp: ../../tokenstats.h \
-		/opt/homebrew/lib/QtCore.framework/Headers/QObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QHash \
 		/opt/homebrew/lib/QtCore.framework/Headers/QString \
+		/opt/homebrew/lib/QtCore.framework/Headers/QVariant \
+		../../agents.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QByteArray \
+		/opt/homebrew/lib/QtCore.framework/Headers/QList \
+		/opt/homebrew/lib/QtCore.framework/Headers/QPair \
+		/opt/homebrew/lib/QtCore.framework/Headers/QSet \
+		/opt/homebrew/lib/QtCore.framework/Headers/QStringList \
+		/opt/homebrew/lib/QtCore.framework/Headers/QVariantMap \
+		../../jsonparser.h \
+		../../skillmanager.h \
+		../../telegramaccountclient.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QTimer \
+		../../aimanager.h \
+		../../aiprovider.h \
 		moc_predefs.h \
 		/opt/homebrew/share/qt/libexec/moc
-	/opt/homebrew/share/qt/libexec/moc $(DEFINES) --include /Users/worker/Documents/GitHub/MCP-Agent/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/moc_predefs.h -I/opt/homebrew/share/qt/mkspecs/macx-clang -I/Users/worker/Documents/GitHub/MCP-Agent/MCP_Agent_ -I/opt/homebrew/lib/QtWidgets.framework/Headers -I/opt/homebrew/lib/QtGui.framework/Headers -I/opt/homebrew/lib/QtNetwork.framework/Headers -I/opt/homebrew/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/21/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/opt/homebrew/lib ../../tokenstats.h -o moc_tokenstats.cpp
+	/opt/homebrew/share/qt/libexec/moc $(DEFINES) --include /Users/worker/Multi-Agent-System-1/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/moc_predefs.h -I/opt/homebrew/share/qt/mkspecs/macx-clang -I/Users/worker/Multi-Agent-System-1/MCP_Agent_ -I/opt/homebrew/lib/QtWidgets.framework/Headers -I/opt/homebrew/lib/QtGui.framework/Headers -I/opt/homebrew/lib/QtNetwork.framework/Headers -I/opt/homebrew/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/21/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/opt/homebrew/lib ../../tgbot.h -o moc_tgbot.cpp
+
+moc_workflowcanvas.cpp: ../../workflowcanvas.h \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QWidget \
+		/opt/homebrew/lib/QtGui.framework/Headers/QColor \
+		/opt/homebrew/lib/QtCore.framework/Headers/QHash \
+		/opt/homebrew/lib/QtCore.framework/Headers/QList \
+		/opt/homebrew/lib/QtCore.framework/Headers/QPair \
+		/opt/homebrew/lib/QtCore.framework/Headers/QPointF \
+		/opt/homebrew/lib/QtCore.framework/Headers/QString \
+		/opt/homebrew/lib/QtCore.framework/Headers/QStringList \
+		/opt/homebrew/lib/QtCore.framework/Headers/QVector \
+		moc_predefs.h \
+		/opt/homebrew/share/qt/libexec/moc
+	/opt/homebrew/share/qt/libexec/moc $(DEFINES) --include /Users/worker/Multi-Agent-System-1/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/moc_predefs.h -I/opt/homebrew/share/qt/mkspecs/macx-clang -I/Users/worker/Multi-Agent-System-1/MCP_Agent_ -I/opt/homebrew/lib/QtWidgets.framework/Headers -I/opt/homebrew/lib/QtGui.framework/Headers -I/opt/homebrew/lib/QtNetwork.framework/Headers -I/opt/homebrew/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/21/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/opt/homebrew/lib ../../workflowcanvas.h -o moc_workflowcanvas.cpp
 
 compiler_moc_objc_header_make_all:
 compiler_moc_objc_header_clean:
@@ -1428,36 +1528,88 @@ compiler_clean: compiler_moc_predefs_clean compiler_moc_header_clean compiler_ui
 ####### Compile
 
 agents.o: ../../agents.cpp ../../agents.h \
-		/opt/homebrew/lib/QtCore.framework/Headers/QString \
-		/opt/homebrew/lib/QtCore.framework/Headers/QObject \
-		../../jsonparser.h \
-		/opt/homebrew/lib/QtCore.framework/Headers/QList \
+		/opt/homebrew/lib/QtCore.framework/Headers/QByteArray \
+		/opt/homebrew/lib/QtCore.framework/Headers/QHash \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonArray \
 		/opt/homebrew/lib/QtCore.framework/Headers/QJsonObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QList \
+		/opt/homebrew/lib/QtCore.framework/Headers/QObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QPair \
+		/opt/homebrew/lib/QtCore.framework/Headers/QSet \
+		/opt/homebrew/lib/QtCore.framework/Headers/QString \
+		/opt/homebrew/lib/QtCore.framework/Headers/QStringList \
+		/opt/homebrew/lib/QtCore.framework/Headers/QVariantMap \
+		../../jsonparser.h \
 		../../phonenumber.h \
 		/opt/homebrew/lib/QtCore.framework/Headers/QMap \
+		/opt/homebrew/lib/QtCore.framework/Headers/QVariant \
+		../../skillmanager.h \
+		../../telegramaccountclient.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QTimer \
+		../../aimanager.h \
+		../../aiprovider.h \
 		../../filemanager.h \
 		/opt/homebrew/lib/QtCore.framework/Headers/QFile \
 		/opt/homebrew/lib/QtCore.framework/Headers/QTextStream \
 		/opt/homebrew/lib/QtCore.framework/Headers/QDir \
+		../../requests.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonDocument \
+		/opt/homebrew/lib/QtNetwork.framework/Headers/QSslSocket \
+		/opt/homebrew/lib/QtCore.framework/Headers/QDebug \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QApplication \
 		/opt/homebrew/lib/QtCore.framework/Headers/QCoreApplication \
-		/opt/homebrew/lib/QtCore.framework/Headers/QDebug
+		/opt/homebrew/lib/QtCore.framework/Headers/QDateTime \
+		/opt/homebrew/lib/QtCore.framework/Headers/QDirIterator \
+		/opt/homebrew/lib/QtCore.framework/Headers/QFileInfo \
+		/opt/homebrew/lib/QtNetwork.framework/Headers/QHostAddress \
+		/opt/homebrew/lib/QtCore.framework/Headers/QPointer \
+		/opt/homebrew/lib/QtCore.framework/Headers/QProcess \
+		/opt/homebrew/lib/QtCore.framework/Headers/QRegularExpression \
+		/opt/homebrew/lib/QtCore.framework/Headers/QSettings \
+		/opt/homebrew/lib/QtNetwork.framework/Headers/QNetworkReply
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o agents.o ../../agents.cpp
 
-calllog.o: ../../calllog.cpp ../../calllog.h \
+aimanager.o: ../../aimanager.cpp ../../aimanager.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QHash \
 		/opt/homebrew/lib/QtCore.framework/Headers/QObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QStringList \
+		../../aiprovider.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QByteArray \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QList \
+		/opt/homebrew/lib/QtCore.framework/Headers/QMap \
 		/opt/homebrew/lib/QtCore.framework/Headers/QString \
-		/opt/homebrew/lib/QtCore.framework/Headers/QDateTime \
-		/opt/homebrew/lib/QtCore.framework/Headers/QList
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o calllog.o ../../calllog.cpp
+		../../requests.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonDocument \
+		/opt/homebrew/lib/QtNetwork.framework/Headers/QSslSocket \
+		/opt/homebrew/lib/QtCore.framework/Headers/QDebug \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonArray \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QApplication \
+		/opt/homebrew/lib/QtCore.framework/Headers/QSettings
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o aimanager.o ../../aimanager.cpp
+
+aiprovider.o: ../../aiprovider.cpp ../../aiprovider.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QByteArray \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QList \
+		/opt/homebrew/lib/QtCore.framework/Headers/QMap \
+		/opt/homebrew/lib/QtCore.framework/Headers/QString \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonArray
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o aiprovider.o ../../aiprovider.cpp
 
 filemanager.o: ../../filemanager.cpp ../../filemanager.h \
 		/opt/homebrew/lib/QtCore.framework/Headers/QObject \
 		/opt/homebrew/lib/QtCore.framework/Headers/QFile \
 		/opt/homebrew/lib/QtCore.framework/Headers/QTextStream \
+		/opt/homebrew/lib/QtCore.framework/Headers/QList \
+		/opt/homebrew/lib/QtCore.framework/Headers/QPair \
 		/opt/homebrew/lib/QtCore.framework/Headers/QDir \
-		/opt/homebrew/lib/QtCore.framework/Headers/QJsonDocument \
+		/opt/homebrew/lib/QtCore.framework/Headers/QCoreApplication \
+		/opt/homebrew/lib/QtCore.framework/Headers/QDateTime \
 		/opt/homebrew/lib/QtCore.framework/Headers/QDebug \
-		/opt/homebrew/lib/QtCore.framework/Headers/QJsonObject
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonDocument \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QSettings
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o filemanager.o ../../filemanager.cpp
 
 jsonparser.o: ../../jsonparser.cpp ../../jsonparser.h \
@@ -1465,101 +1617,157 @@ jsonparser.o: ../../jsonparser.cpp ../../jsonparser.h \
 		/opt/homebrew/lib/QtCore.framework/Headers/QList \
 		/opt/homebrew/lib/QtCore.framework/Headers/QJsonObject \
 		../../phonenumber.h \
-		/opt/homebrew/lib/QtCore.framework/Headers/QMap \
 		/opt/homebrew/lib/QtCore.framework/Headers/QObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QMap \
+		/opt/homebrew/lib/QtCore.framework/Headers/QHash \
+		/opt/homebrew/lib/QtCore.framework/Headers/QVariant \
 		/opt/homebrew/lib/QtCore.framework/Headers/QCoreApplication \
 		/opt/homebrew/lib/QtCore.framework/Headers/QJsonArray
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o jsonparser.o ../../jsonparser.cpp
 
 main.o: ../../main.cpp ../../mainwindow.h \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QMainWindow \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QWidget \
+		/opt/homebrew/lib/QtCore.framework/Headers/QString \
+		/opt/homebrew/lib/QtCore.framework/Headers/QStringList \
 		/opt/homebrew/lib/QtCore.framework/Headers/QMap \
 		/opt/homebrew/lib/QtCore.framework/Headers/QList \
-		/opt/homebrew/lib/QtCore.framework/Headers/QString \
+		/opt/homebrew/lib/QtCore.framework/Headers/QSet \
+		/opt/homebrew/lib/QtCore.framework/Headers/QPointer \
 		/opt/homebrew/lib/QtCore.framework/Headers/QElapsedTimer \
-		/opt/homebrew/lib/QtCore.framework/Headers/QPropertyAnimation \
-		/opt/homebrew/lib/QtWidgets.framework/Headers/QFrame \
 		/opt/homebrew/lib/QtGui.framework/Headers/QPixmap \
-		/opt/homebrew/lib/QtWidgets.framework/Headers/QLabel \
+		/opt/homebrew/lib/QtGui.framework/Headers/QImage \
+		/opt/homebrew/lib/QtCore.framework/Headers/QSize \
+		/opt/homebrew/lib/QtCore.framework/Headers/QEvent \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QPushButton \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QLabel \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QFrame \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QLineEdit \
 		../../agents.h \
-		/opt/homebrew/lib/QtCore.framework/Headers/QObject \
-		../../jsonparser.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QByteArray \
+		/opt/homebrew/lib/QtCore.framework/Headers/QHash \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonArray \
 		/opt/homebrew/lib/QtCore.framework/Headers/QJsonObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QPair \
+		/opt/homebrew/lib/QtCore.framework/Headers/QVariantMap \
+		../../jsonparser.h \
 		../../phonenumber.h \
-		../../calllog.h \
-		/opt/homebrew/lib/QtCore.framework/Headers/QDateTime \
+		/opt/homebrew/lib/QtCore.framework/Headers/QVariant \
+		../../skillmanager.h \
+		../../telegramaccountclient.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QTimer \
+		../../aimanager.h \
+		../../aiprovider.h \
 		../../tgbot.h \
 		/opt/homebrew/lib/QtCore.framework/Headers/QCoreApplication \
 		/opt/homebrew/lib/QtNetwork.framework/Headers/QSslSocket \
 		/opt/homebrew/lib/QtCore.framework/Headers/QJsonDocument \
-		/opt/homebrew/lib/QtCore.framework/Headers/QJsonArray \
 		/opt/homebrew/lib/QtCore.framework/Headers/QDebug \
 		../../requests.h \
-		/opt/homebrew/lib/QtWidgets.framework/Headers/QApplication
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QApplication \
+		/opt/homebrew/lib/QtCore.framework/Headers/QLoggingCategory
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o ../../main.cpp
 
 mainwindow.o: ../../mainwindow.cpp ../../mainwindow.h \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QMainWindow \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QWidget \
+		/opt/homebrew/lib/QtCore.framework/Headers/QString \
+		/opt/homebrew/lib/QtCore.framework/Headers/QStringList \
 		/opt/homebrew/lib/QtCore.framework/Headers/QMap \
 		/opt/homebrew/lib/QtCore.framework/Headers/QList \
-		/opt/homebrew/lib/QtCore.framework/Headers/QString \
+		/opt/homebrew/lib/QtCore.framework/Headers/QSet \
+		/opt/homebrew/lib/QtCore.framework/Headers/QPointer \
 		/opt/homebrew/lib/QtCore.framework/Headers/QElapsedTimer \
-		/opt/homebrew/lib/QtCore.framework/Headers/QPropertyAnimation \
-		/opt/homebrew/lib/QtWidgets.framework/Headers/QFrame \
 		/opt/homebrew/lib/QtGui.framework/Headers/QPixmap \
-		/opt/homebrew/lib/QtWidgets.framework/Headers/QLabel \
+		/opt/homebrew/lib/QtGui.framework/Headers/QImage \
+		/opt/homebrew/lib/QtCore.framework/Headers/QSize \
+		/opt/homebrew/lib/QtCore.framework/Headers/QEvent \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QPushButton \
-		../../agents.h \
-		/opt/homebrew/lib/QtCore.framework/Headers/QObject \
-		../../jsonparser.h \
-		/opt/homebrew/lib/QtCore.framework/Headers/QJsonObject \
-		../../phonenumber.h \
-		../../calllog.h \
-		/opt/homebrew/lib/QtCore.framework/Headers/QDateTime \
-		ui_mainwindow.h \
-		../../tokenstats.h \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QLabel \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QFrame \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QLineEdit \
+		../../agents.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QByteArray \
+		/opt/homebrew/lib/QtCore.framework/Headers/QHash \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonArray \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QPair \
+		/opt/homebrew/lib/QtCore.framework/Headers/QVariantMap \
+		../../jsonparser.h \
+		../../phonenumber.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QVariant \
+		../../skillmanager.h \
+		../../telegramaccountclient.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QTimer \
+		../../aimanager.h \
+		../../aiprovider.h \
+		ui_mainwindow.h \
+		../../liquidglass.h \
+		/opt/homebrew/lib/QtGui.framework/Headers/QColor \
+		/opt/homebrew/lib/QtGui.framework/Headers/QLinearGradient \
+		/opt/homebrew/lib/QtGui.framework/Headers/QPainter \
+		/opt/homebrew/lib/QtGui.framework/Headers/QPainterPath \
+		/opt/homebrew/lib/QtGui.framework/Headers/QPen \
+		/opt/homebrew/lib/QtCore.framework/Headers/QRectF \
+		/opt/homebrew/lib/QtCore.framework/Headers/QtGlobal \
+		../../workflowcanvas.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QPointF \
+		/opt/homebrew/lib/QtCore.framework/Headers/QVector \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QComboBox \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QButtonGroup \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QVBoxLayout \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QHBoxLayout \
+		/opt/homebrew/lib/QtCore.framework/Headers/QDateTime \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QTextEdit \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QPlainTextEdit \
+		/opt/homebrew/lib/QtGui.framework/Headers/QTextCursor \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QScrollArea \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QScrollBar \
 		/opt/homebrew/lib/QtGui.framework/Headers/QKeyEvent \
 		/opt/homebrew/lib/QtGui.framework/Headers/QMouseEvent \
-		/opt/homebrew/lib/QtCore.framework/Headers/QTimer \
+		/opt/homebrew/lib/QtGui.framework/Headers/QShowEvent \
+		/opt/homebrew/lib/QtCore.framework/Headers/QRandomGenerator \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QDialog \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QDialogButtonBox \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QMessageBox \
 		/opt/homebrew/lib/QtGui.framework/Headers/QFontMetrics \
+		/opt/homebrew/lib/QtGui.framework/Headers/QFontDatabase \
 		/opt/homebrew/lib/QtCore.framework/Headers/QDir \
+		/opt/homebrew/lib/QtCore.framework/Headers/QFileInfo \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QTabWidget \
 		/opt/homebrew/lib/QtCore.framework/Headers/QSettings \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QCheckBox \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QGraphicsDropShadowEffect \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QGraphicsOpacityEffect \
+		/opt/homebrew/lib/QtCore.framework/Headers/QPropertyAnimation \
 		/opt/homebrew/lib/QtCore.framework/Headers/QVariantAnimation \
 		/opt/homebrew/lib/QtCore.framework/Headers/QEasingCurve \
-		/opt/homebrew/lib/QtGui.framework/Headers/QPainter \
-		/opt/homebrew/lib/QtGui.framework/Headers/QLinearGradient \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QRadioButton \
 		/opt/homebrew/lib/QtGui.framework/Headers/QRadialGradient \
-		/opt/homebrew/lib/QtGui.framework/Headers/QPainterPath \
-		/opt/homebrew/lib/QtGui.framework/Headers/QColor \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QColorDialog \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QFileDialog \
 		/opt/homebrew/lib/QtGui.framework/Headers/QMovie \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QStackedWidget \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QGridLayout \
-		/opt/homebrew/lib/QtCore.framework/Headers/QSet
+		/opt/homebrew/lib/QtGui.framework/Headers/QGuiApplication \
+		/opt/homebrew/lib/QtGui.framework/Headers/QClipboard \
+		/opt/homebrew/lib/QtGui.framework/Headers/QResizeEvent \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QFormLayout \
+		/opt/homebrew/lib/QtCore.framework/Headers/QSharedPointer \
+		/opt/homebrew/lib/QtCore.framework/Headers/QRegularExpression \
+		/opt/homebrew/lib/QtCore.framework/Headers/QCoreApplication \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QStatusBar
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o mainwindow.o ../../mainwindow.cpp
 
 phonenumber.o: ../../phonenumber.cpp ../../phonenumber.h \
-		/opt/homebrew/lib/QtCore.framework/Headers/QString \
-		/opt/homebrew/lib/QtCore.framework/Headers/QMap \
 		/opt/homebrew/lib/QtCore.framework/Headers/QObject \
-		/opt/homebrew/lib/QtCore.framework/Headers/QRegularExpression \
-		/opt/homebrew/lib/QtCore.framework/Headers/QHash
+		/opt/homebrew/lib/QtCore.framework/Headers/QMap \
+		/opt/homebrew/lib/QtCore.framework/Headers/QHash \
+		/opt/homebrew/lib/QtCore.framework/Headers/QString \
+		/opt/homebrew/lib/QtCore.framework/Headers/QVariant \
+		/opt/homebrew/lib/QtCore.framework/Headers/QRegularExpression
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o phonenumber.o ../../phonenumber.cpp
 
 requests.o: ../../requests.cpp ../../requests.h \
@@ -1570,6 +1778,44 @@ requests.o: ../../requests.cpp ../../requests.h \
 		/opt/homebrew/lib/QtCore.framework/Headers/QJsonArray \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QApplication
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o requests.o ../../requests.cpp
+
+skillmanager.o: ../../skillmanager.cpp ../../skillmanager.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QString \
+		/opt/homebrew/lib/QtCore.framework/Headers/QStringList \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QMap \
+		../../filemanager.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QFile \
+		/opt/homebrew/lib/QtCore.framework/Headers/QTextStream \
+		/opt/homebrew/lib/QtCore.framework/Headers/QList \
+		/opt/homebrew/lib/QtCore.framework/Headers/QPair \
+		/opt/homebrew/lib/QtCore.framework/Headers/QDir \
+		/opt/homebrew/lib/QtCore.framework/Headers/QCoreApplication \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonDocument \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonArray \
+		/opt/homebrew/lib/QtCore.framework/Headers/QDebug
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o skillmanager.o ../../skillmanager.cpp
+
+telegramaccountclient.o: ../../telegramaccountclient.cpp ../../telegramaccountclient.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QHash \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonArray \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QObject \
+		/opt/homebrew/lib/QtCore.framework/Headers/QString \
+		/opt/homebrew/lib/QtCore.framework/Headers/QTimer \
+		/opt/homebrew/lib/QtCore.framework/Headers/QDir \
+		/opt/homebrew/lib/QtCore.framework/Headers/QDebug \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QInputDialog \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonDocument \
+		/opt/homebrew/lib/QtCore.framework/Headers/QJsonParseError \
+		/opt/homebrew/lib/QtCore.framework/Headers/QLibrary \
+		/opt/homebrew/lib/QtCore.framework/Headers/QCoreApplication \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QLineEdit \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QMessageBox \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QWidget \
+		/opt/homebrew/lib/QtCore.framework/Headers/QSettings
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o telegramaccountclient.o ../../telegramaccountclient.cpp
 
 tgbot.o: ../../tgbot.cpp ../../tgbot.h \
 		/opt/homebrew/lib/QtCore.framework/Headers/QCoreApplication \
@@ -1582,44 +1828,84 @@ tgbot.o: ../../tgbot.cpp ../../tgbot.h \
 		../../requests.h \
 		/opt/homebrew/lib/QtWidgets.framework/Headers/QApplication \
 		../../phonenumber.h \
-		/opt/homebrew/lib/QtCore.framework/Headers/QString \
 		/opt/homebrew/lib/QtCore.framework/Headers/QMap \
+		/opt/homebrew/lib/QtCore.framework/Headers/QHash \
+		/opt/homebrew/lib/QtCore.framework/Headers/QString \
+		/opt/homebrew/lib/QtCore.framework/Headers/QVariant \
 		../../agents.h \
-		../../jsonparser.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QByteArray \
 		/opt/homebrew/lib/QtCore.framework/Headers/QList \
-		../../filemanager.h \
-		/opt/homebrew/lib/QtCore.framework/Headers/QFile \
-		/opt/homebrew/lib/QtCore.framework/Headers/QTextStream \
-		/opt/homebrew/lib/QtCore.framework/Headers/QDir \
-		../../tokenstats.h \
-		../../calllog.h \
-		/opt/homebrew/lib/QtCore.framework/Headers/QDateTime \
+		/opt/homebrew/lib/QtCore.framework/Headers/QPair \
+		/opt/homebrew/lib/QtCore.framework/Headers/QSet \
+		/opt/homebrew/lib/QtCore.framework/Headers/QStringList \
+		/opt/homebrew/lib/QtCore.framework/Headers/QVariantMap \
+		../../jsonparser.h \
+		../../skillmanager.h \
+		../../telegramaccountclient.h \
+		/opt/homebrew/lib/QtCore.framework/Headers/QTimer \
+		../../aimanager.h \
+		../../aiprovider.h \
 		/opt/homebrew/lib/QtCore.framework/Headers/QRegularExpression \
 		/opt/homebrew/lib/QtCore.framework/Headers/QRegularExpressionMatchIterator \
-		/opt/homebrew/lib/QtCore.framework/Headers/QTimer \
-		/opt/homebrew/lib/QtCore.framework/Headers/QElapsedTimer
+		/opt/homebrew/lib/QtCore.framework/Headers/QSettings
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o tgbot.o ../../tgbot.cpp
 
-tokenstats.o: ../../tokenstats.cpp ../../tokenstats.h \
-		/opt/homebrew/lib/QtCore.framework/Headers/QObject \
+workflowcanvas.o: ../../workflowcanvas.cpp ../../workflowcanvas.h \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QWidget \
+		/opt/homebrew/lib/QtGui.framework/Headers/QColor \
+		/opt/homebrew/lib/QtCore.framework/Headers/QHash \
+		/opt/homebrew/lib/QtCore.framework/Headers/QList \
+		/opt/homebrew/lib/QtCore.framework/Headers/QPair \
+		/opt/homebrew/lib/QtCore.framework/Headers/QPointF \
 		/opt/homebrew/lib/QtCore.framework/Headers/QString \
-		/opt/homebrew/lib/QtCore.framework/Headers/QSettings
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o tokenstats.o ../../tokenstats.cpp
+		/opt/homebrew/lib/QtCore.framework/Headers/QStringList \
+		/opt/homebrew/lib/QtCore.framework/Headers/QVector \
+		../../liquidglass.h \
+		/opt/homebrew/lib/QtGui.framework/Headers/QImage \
+		/opt/homebrew/lib/QtGui.framework/Headers/QLinearGradient \
+		/opt/homebrew/lib/QtGui.framework/Headers/QPainter \
+		/opt/homebrew/lib/QtGui.framework/Headers/QPainterPath \
+		/opt/homebrew/lib/QtGui.framework/Headers/QPen \
+		/opt/homebrew/lib/QtCore.framework/Headers/QRectF \
+		/opt/homebrew/lib/QtCore.framework/Headers/QtGlobal \
+		/opt/homebrew/lib/QtCore.framework/Headers/QEvent \
+		/opt/homebrew/lib/QtGui.framework/Headers/QFont \
+		/opt/homebrew/lib/QtGui.framework/Headers/QFontMetrics \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QFrame \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QLabel \
+		/opt/homebrew/lib/QtGui.framework/Headers/QMouseEvent \
+		/opt/homebrew/lib/QtGui.framework/Headers/QPaintEvent \
+		/opt/homebrew/lib/QtCore.framework/Headers/QPropertyAnimation \
+		/opt/homebrew/lib/QtGui.framework/Headers/QResizeEvent \
+		/opt/homebrew/lib/QtGui.framework/Headers/QShowEvent \
+		/opt/homebrew/lib/QtWidgets.framework/Headers/QVBoxLayout \
+		/opt/homebrew/lib/QtGui.framework/Headers/QWheelEvent \
+		/opt/homebrew/lib/QtCore.framework/Headers/QtMath
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o workflowcanvas.o ../../workflowcanvas.cpp
 
 moc_agents.o: moc_agents.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_agents.o moc_agents.cpp
 
-moc_calllog.o: moc_calllog.cpp 
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_calllog.o moc_calllog.cpp
+moc_aimanager.o: moc_aimanager.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_aimanager.o moc_aimanager.cpp
 
 moc_mainwindow.o: moc_mainwindow.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_mainwindow.o moc_mainwindow.cpp
 
+moc_phonenumber.o: moc_phonenumber.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_phonenumber.o moc_phonenumber.cpp
+
+moc_skillmanager.o: moc_skillmanager.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_skillmanager.o moc_skillmanager.cpp
+
+moc_telegramaccountclient.o: moc_telegramaccountclient.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_telegramaccountclient.o moc_telegramaccountclient.cpp
+
 moc_tgbot.o: moc_tgbot.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_tgbot.o moc_tgbot.cpp
 
-moc_tokenstats.o: moc_tokenstats.cpp 
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_tokenstats.o moc_tokenstats.cpp
+moc_workflowcanvas.o: moc_workflowcanvas.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_workflowcanvas.o moc_workflowcanvas.cpp
 
 ####### Install
 
@@ -1636,7 +1922,7 @@ uninstall_target: FORCE
 
 install_debug_info_plist_target: first FORCE
 	@test -d $(INSTALL_ROOT)/opt/MCP_Agent/bin/MCP_Agent.app.dSYM/Contents || mkdir -p $(INSTALL_ROOT)/opt/MCP_Agent/bin/MCP_Agent.app.dSYM/Contents
-	$(QINSTALL) /Users/worker/Documents/GitHub/MCP-Agent/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/MCP_Agent.app.dSYM/Contents/Info.plist $(INSTALL_ROOT)/opt/MCP_Agent/bin/MCP_Agent.app.dSYM/Contents/Info.plist
+	$(QINSTALL) /Users/worker/Multi-Agent-System-1/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/MCP_Agent.app.dSYM/Contents/Info.plist $(INSTALL_ROOT)/opt/MCP_Agent/bin/MCP_Agent.app.dSYM/Contents/Info.plist
 
 uninstall_debug_info_plist_target: FORCE
 	-$(DEL_FILE) -r $(INSTALL_ROOT)/opt/MCP_Agent/bin/MCP_Agent.app.dSYM/Contents/Info.plist
@@ -1645,7 +1931,7 @@ uninstall_debug_info_plist_target: FORCE
 
 install_debug_info_target: first FORCE
 	@test -d $(INSTALL_ROOT)/opt/MCP_Agent/bin/MCP_Agent.app.dSYM/Contents/Resources/DWARF || mkdir -p $(INSTALL_ROOT)/opt/MCP_Agent/bin/MCP_Agent.app.dSYM/Contents/Resources/DWARF
-	$(QINSTALL) /Users/worker/Documents/GitHub/MCP-Agent/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/MCP_Agent.app.dSYM/Contents/Resources/DWARF/MCP_Agent $(INSTALL_ROOT)/opt/MCP_Agent/bin/MCP_Agent.app.dSYM/Contents/Resources/DWARF/MCP_Agent
+	$(QINSTALL) /Users/worker/Multi-Agent-System-1/MCP_Agent_/build/Desktop_x86_darwin_generic_mach_o_64bit_Profile/MCP_Agent.app.dSYM/Contents/Resources/DWARF/MCP_Agent $(INSTALL_ROOT)/opt/MCP_Agent/bin/MCP_Agent.app.dSYM/Contents/Resources/DWARF/MCP_Agent
 
 uninstall_debug_info_target: FORCE
 	-$(DEL_FILE) -r $(INSTALL_ROOT)/opt/MCP_Agent/bin/MCP_Agent.app.dSYM/Contents/Resources/DWARF/MCP_Agent

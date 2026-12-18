@@ -11,12 +11,7 @@
 #include <chrono>
 #include <limits>
 #include <type_traits>
-#include <QString>
-#include <QFile>
-#include <QDateTime>
-#include <QJsonObject>
-#include <QJsonArray>
-#include <QJsonDocument>
+
 #if __cplusplus > 201402L
 #include <string_view>
 #define CRONCPP_IS_CPP17
@@ -1686,25 +1681,5 @@ static std::chrono::time_point<std::chrono::system_clock, Duration> cron_prev(
         std::chrono::system_clock::from_time_t(previous));
 }
 }
-
-static qint64 cronNextAfter(const QString &expr, qint64 after, QString *err = nullptr)
-{
-    try {
-        const std::string s = expr.toStdString();
-        const cron::cronexpr cex = cron::make_cron(s);
-        const std::time_t n = cron::cron_next(cex, static_cast<std::time_t>(after));
-        if (n == cron::INVALID_TIME) {
-            if (err) *err = QStringLiteral("следующего срабатывания не существует");
-            return 0;
-        }
-        return static_cast<qint64>(n);
-    } catch (const std::exception &e) {
-        if (err) *err = QString::fromUtf8(e.what());
-        return 0;
-    }
-}
-
-//----------------------------------------------------------
-
 
 

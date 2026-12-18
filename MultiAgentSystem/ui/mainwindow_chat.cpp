@@ -72,7 +72,7 @@ QWidget *MainWindow::buildChatArea()
     layout->setContentsMargins(23, 21, 23, 23);
     layout->setSpacing(12);
 
-    // --- шапка: стеклянная «таблетка» ---
+
     auto *headerGlass = new NetworkBackdrop(NetworkBackdrop::Surface::Pill, panel);
     headerGlass->setFixedHeight(58);
     auto *headerRow = new QHBoxLayout(headerGlass);
@@ -97,7 +97,6 @@ QWidget *MainWindow::buildChatArea()
     headerRow->addStretch(1);
     layout->addWidget(headerGlass);
 
-    // --- лента сообщений ---
     auto *chatBackdropContainer = new NetworkBackdrop(NetworkBackdrop::Surface::Card, panel);
     auto *chatBackdropLayout = new QVBoxLayout(chatBackdropContainer);
     chatBackdropLayout->setContentsMargins(2, 2, 2, 2);
@@ -133,7 +132,6 @@ QWidget *MainWindow::buildChatArea()
         m_stickBottom = v >= chatScroll->verticalScrollBar()->maximum() - 40;
     });
 
-    // --- чип «думаю…» ---
     thinkingChip = new QFrame(panel);
     thinkingChip->setStyleSheet(QString(
                                     "QFrame {"
@@ -191,7 +189,6 @@ QWidget *MainWindow::buildChatArea()
 
     layout->addWidget(thinkingChip, 0, Qt::AlignLeft);
 
-    // --- поле ввода: стеклянная капсула с тонким кольцом при фокусе ---
     inputGlass = new NetworkBackdrop(NetworkBackdrop::Surface::Pill, panel);
     inputGlowAnim = new QPropertyAnimation(inputGlass, "glow", inputGlass);
     inputGlowAnim->setDuration(260);
@@ -281,7 +278,6 @@ void MainWindow::renderMessage(const ChatEntry &entry, bool animate)
                                   animate && !entry.isUser,
                                   [this]() { if (m_stickBottom) scrollChatToBottom(false); },
                                   chatBubblesHost);
-    // перед индикатором набора (он всегда последний)
     chatBubblesLayout->insertWidget(chatBubblesLayout->count() - 1, bubble);
     if (animate)
         bubble->playEntrance();
@@ -319,7 +315,6 @@ void MainWindow::scrollChatToBottom(bool smooth)
 
 void MainWindow::redrawActiveHistory()
 {
-    // [stretch, пузыри..., typingRow] — удаляем только пузыри
     while (chatBubblesLayout->count() > 2) {
         QLayoutItem *item = chatBubblesLayout->takeAt(1);
         delete item->widget();
@@ -389,8 +384,6 @@ void MainWindow::handleSendClicked()
 
     const QString backendName = m_agentFolderNames.value(m_activeAgentId, m_mainAgentName);
     const qint64 chatId = uiChatIdFor(m_activeAgentId);
-
-    // индикатор «печатает…» до прихода ответа (страховка — 90 секунд)
     const QString pendingId = m_activeAgentId;
     m_pending.insert(pendingId);
     updateTypingIndicator();

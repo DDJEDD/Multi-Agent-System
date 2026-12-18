@@ -99,7 +99,7 @@ MainWindow::AgentSettingsResult MainWindow::runAgentSettingsDialog(const QString
     layout->setContentsMargins(20, 14, 20, 16);
     layout->setSpacing(8);
 
-    // Переключатель страниц General / Services — сегмент-контрол как в iOS
+
     constexpr int kSwH = 36, kSwPad = 3;
     constexpr int kItemH = kSwH - kSwPad * 2;
 
@@ -167,7 +167,7 @@ MainWindow::AgentSettingsResult MainWindow::runAgentSettingsDialog(const QString
 
     auto *pages = new QStackedWidget(&dialog);
 
-    // --- General ---
+
     auto *generalPage = new QWidget(pages);
     auto *generalLayout = new QVBoxLayout(generalPage);
     generalLayout->setContentsMargins(0, 0, 0, 0);
@@ -206,7 +206,6 @@ MainWindow::AgentSettingsResult MainWindow::runAgentSettingsDialog(const QString
     generalLayout->addWidget(promptLabel);
     generalLayout->addWidget(promptTabs, 1);
 
-    // --- Services ---
     auto *servicesPage = new QWidget(pages);
     auto *servicesLayout = new QVBoxLayout(servicesPage);
     servicesLayout->setContentsMargins(0, 0, 0, 0);
@@ -220,8 +219,6 @@ MainWindow::AgentSettingsResult MainWindow::runAgentSettingsDialog(const QString
                                                 {"discord",   "Discord"},
                                                 };
 
-    // service id -> (поле -> значение). Заполняется через диалог "...".
-    // TODO: подгружать/сохранять через m_agentManager вместо локальной мапы.
     auto serviceCreds = QSharedPointer<QMap<QString, QMap<QString, QString>>>::create();
     auto serviceToggles = QSharedPointer<QMap<QString, ToggleSwitch *>>::create();
 
@@ -244,7 +241,7 @@ MainWindow::AgentSettingsResult MainWindow::runAgentSettingsDialog(const QString
         auto *toggle = new ToggleSwitch(row);
         serviceToggles->insert(svc.id, toggle);
 
-        auto *dotsButton = new QPushButton(QString::fromUtf8("\xE2\x8B\xAF"), row); // ⋯
+        auto *dotsButton = new QPushButton(QString::fromUtf8("\xE2\x8B\xAF"), row);
         dotsButton->setStyleSheet(dotsStyle);
         dotsButton->setCursor(Qt::PointingHandCursor);
         dotsButton->setFixedSize(28, 28);
@@ -476,12 +473,6 @@ MainWindow::AgentSettingsResult MainWindow::runAgentSettingsDialog(const QString
 
     for (auto it = promptEdits.constBegin(); it != promptEdits.constEnd(); ++it)
         m_agentManager->editFile(backendAgentName, it.value()->toPlainText(), it.key());
-
-    // TODO: тут же сохрани выбор сервисов и данные подключения, например:
-    // for (auto it = serviceToggles->constBegin(); it != serviceToggles->constEnd(); ++it)
-    //     if (it.value()->isChecked())
-    //         m_agentManager->connectService(backendAgentName, it.key(), (*serviceCreds)[it.key()]);
-
     return AgentSettingsResult::Saved;
 }
 

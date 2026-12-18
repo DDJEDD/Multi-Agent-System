@@ -90,7 +90,6 @@ void AiManager::reload()
         m_providers.insert(c.name, prov);
     }
 
-    // совместимость со старым config.ini
     if (m_providers.isEmpty()) {
         ProviderConfig c;
         c.name = "openrouter";

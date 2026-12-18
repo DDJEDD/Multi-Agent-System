@@ -281,7 +281,7 @@ SubagentCard *MainWindow::createCardWidget(const QString &id, const QString &nam
             updateTypingIndicator();
     });
 
-    // плавное появление карточки
+
     auto *effect = new QGraphicsOpacityEffect(card);
     effect->setOpacity(0.0);
     card->setGraphicsEffect(effect);
@@ -316,7 +316,7 @@ void MainWindow::toggleAgentListCollapsed()
 
     applyCollapsedVisualState();
 }
-
+ //привет
 void MainWindow::applyCollapsedVisualState()
 {
     mainNameEdit->setVisible(!m_agentListCollapsed);

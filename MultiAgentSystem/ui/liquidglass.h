@@ -52,11 +52,11 @@ inline QPainterPath squircle(const QRectF &r, qreal radius)
     p.closeSubpath();
     return p;
 }
-} // namespace detail
+}
 
 inline const Tokens &tokens() { return detail::mutableTokens(); }
 
-// Форма стекла, чтобы обрезка и обводки в коде совпадали с отрисовкой
+
 inline QPainterPath shape(const QRectF &r, qreal radius) { return detail::squircle(r, radius); }
 
 inline QColor withAlpha(const QColor &c, int alpha)
@@ -94,8 +94,7 @@ inline void update(const QColor &bg, const QColor &accent)
     }
 }
 
-// r — область стекла, radius — скругление, strength — плотность (0.5 лёгкое … 1 полное),
-// backdrop/src — уже размытый фон и нужный его кусок.
+
 inline void paint(QPainter &p, const QRectF &r, qreal radius, qreal strength,
                   const QImage &backdrop, const QRectF &src)
 {
@@ -112,7 +111,7 @@ inline void paint(QPainter &p, const QRectF &r, qreal radius, qreal strength,
 
     const QPainterPath path = detail::squircle(r, radius);
 
-    // 1. Рассеянная тень
+
     if (s >= 0.75) {
         p.setPen(Qt::NoPen);
         for (int i = 6; i >= 1; --i) {
@@ -124,31 +123,30 @@ inline void paint(QPainter &p, const QRectF &r, qreal radius, qreal strength,
 
     p.setClipPath(path);
 
-    // 2. Размытый фон
+
     if (!backdrop.isNull() && src.width() > 0 && src.height() > 0)
         p.drawImage(r, backdrop, src);
     else
         p.fillPath(path, t.bg);
 
-    // 3. Материал
+
     p.fillPath(path, dark ? QColor(18, 20, 30, int(70 * s)) : QColor(255, 255, 255, int(40 * s)));
     p.fillPath(path, withAlpha(t.tint, int(t.tint.alpha() * (0.5 + 0.5 * s))));
 
-    // 4. Мягкий свет сверху
+
     QLinearGradient top(r.topLeft(), QPointF(r.left(), r.bottom()));
     top.setColorAt(0.0,  QColor(255, 255, 255, int((dark ? 16 : 55) * s)));
     top.setColorAt(0.45, QColor(255, 255, 255, 0));
     top.setColorAt(1.0,  QColor(255, 255, 255, int((dark ? 5 : 18) * s)));
     p.fillPath(path, top);
 
-    // 5. Внутренний свет по краю
     p.setBrush(Qt::NoBrush);
     p.setPen(QPen(QColor(255, 255, 255, int((dark ? 16 : 70) * s)), 4.0));
     p.drawPath(path);
 
     p.setClipping(false);
 
-    // 6. Зеркальная кромка
+
     QLinearGradient rim(r.topLeft(), r.bottomRight());
     rim.setColorAt(0.00, QColor(255, 255, 255, int((dark ? 150 : 235) * s)));
     rim.setColorAt(0.22, QColor(255, 255, 255, int((dark ? 40  : 110) * s)));

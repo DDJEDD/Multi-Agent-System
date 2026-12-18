@@ -46,9 +46,6 @@ namespace Ui { class MainWindow; }
 QT_END_NAMESPACE
 
 
-// ===========================================================================
-// MainWindow
-// ===========================================================================
 class MainWindow : public QMainWindow
 {
     Q_OBJECT
@@ -122,16 +119,15 @@ private:
         QString text;
         bool isUser;
         QString time;
-        QString code; // код, если сообщение его содержит (сворачиваемый блок)
+        QString code;
     };
 
     enum class AgentSettingsResult { Saved, Cancelled, DeleteRequested };
 
-    // --- persistence / backend ---
+
     void loadAgentsFromDisk();
     void syncAgentName(const QString &backendName, const QString &newName);
 
-    // --- ui construction ---
     void buildUi();
     QWidget *buildMainView();
     QWidget *buildSidebar();
@@ -146,7 +142,6 @@ private:
     void applyCollapsedVisualState();
     void fadeToPage(int index);
 
-    // --- chat / history ---
     void appendHistory(const QString &agentId, const QString &text, bool isUser, const QString &code = QString());
     void renderMessage(const ChatEntry &entry, bool animate = false);
     void redrawActiveHistory();
@@ -157,17 +152,14 @@ private:
     void updateTypingIndicator();
 
 
-    // --- code panel ---
     void showCodePanel(const QString &code, const QString &title = QString());
     void hideCodePanel();
     void advanceCodeTypewriter();
     void updateTypewriterCursorDisplay();
 
-    // --- dialogs ---
     AgentSettingsResult runAgentSettingsDialog(const QString &title, const QString &backendAgentName,
                                                QString &name, QString &role, bool allowDelete);
 
-    // --- constants ---
     static constexpr int kSidebarExpandedWidth = 260;
     static constexpr int kSidebarCollapsedWidth = 64;
     static constexpr int kCodePanelWidth = 440;
@@ -185,18 +177,16 @@ private:
 
     QMap<QString, SubagentCard *> m_cards;
     QMap<QString, QList<ChatEntry>> m_histories;
-    QMap<QString, QString> m_agentFolderNames; // id -> backend folder name ("" == главный агент)
+    QMap<QString, QString> m_agentFolderNames;
     QMap<QString, bool> m_agentEnabled;
-    QMap<QString, qint64> m_uiChatIds;         // id -> синтетический (отрицательный) chatId
-    QSet<QString> m_pending;                   // агенты, от которых ждём ответ (индикатор «печатает»)
+    QMap<QString, qint64> m_uiChatIds;
+    QSet<QString> m_pending;
 
     QElapsedTimer startTime;
     QTimer *uptimeTimer = nullptr;
 
-    // --- top-level layout ---
     QStackedWidget *pageStack = nullptr;
 
-    // --- sidebar ---
     QWidget *sidebarPanel = nullptr;
     ClickableFrame *mainStatusCard = nullptr;
     AgentAvatar *mainAvatar = nullptr;
@@ -214,7 +204,6 @@ private:
     QVBoxLayout *subagentsLayout = nullptr;
     AnimatedIconButton *settingsEntryButton = nullptr;
 
-    // --- code panel ---
     QTimer *codeTypewriterTimer = nullptr;
     QTimer *codeTypewriterCursorBlink = nullptr;
     QString m_typewriterFullText;
@@ -227,7 +216,6 @@ private:
     QPlainTextEdit *codePanelBody = nullptr;
     bool m_codePanelOpen = false;
 
-    // --- chat area ---
     AgentAvatar *chatHeaderAvatar = nullptr;
     QLabel *chatHeaderLabel = nullptr;
     QLabel *chatHeaderSub = nullptr;

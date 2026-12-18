@@ -40,9 +40,6 @@ void PluginRunner::registerTo(ToolDispatcher &d)
     d.setPluginHandler([this](const ToolContext &c) { run(c); });
 }
 
-// ---------------------------------------------------------------------------
-// пути к медиафайлам
-// ---------------------------------------------------------------------------
 
 QString PluginRunner::findFileByName(const QString &fileName)
 {
@@ -67,7 +64,6 @@ QJsonValue PluginRunner::resolveMediaPaths(const QJsonValue &v, const QString &k
 {
     static const QStringList skipKeys = {"output", "filename", "file_name", "outfile", "out",
                                          "name", "title", "text", "prompt"};
-    // jpe?g: в исходном коде здесь было только jpeg, и пути с .jpg не исправлялись
     static const QRegularExpression extRe(
         QStringLiteral(R"RX(\.(mp4|mov|mp3|wav|m4a|ogg|png|jpe?g|webp|srt)$)RX"),
         QRegularExpression::CaseInsensitiveOption);
@@ -104,10 +100,6 @@ QJsonValue PluginRunner::resolveMediaPaths(const QJsonValue &v, const QString &k
     return v;
 }
 
-// ---------------------------------------------------------------------------
-// запуск
-// ---------------------------------------------------------------------------
-
 void PluginRunner::run(const ToolContext &c)
 {
     const QString fn = c.function;
@@ -119,7 +111,6 @@ void PluginRunner::run(const ToolContext &c)
         return;
     }
 
-    // Путь к исполняемому файлу: внутри папки плагина, не выше неё
     QString program;
     if (info.exec.contains('/') || info.exec.contains('\\')) {
         const QString root = QFileInfo(info.dir).canonicalFilePath();
@@ -135,7 +126,6 @@ void PluginRunner::run(const ToolContext &c)
         program = info.exec;
     }
 
-    // Настройки плагина из config.ini, секция [plugin_<имя>]
     QSettings cfg(AppConfig::configPath(), QSettings::IniFormat);
     QJsonObject settingsObj;
     cfg.beginGroup("plugin_" + info.name);

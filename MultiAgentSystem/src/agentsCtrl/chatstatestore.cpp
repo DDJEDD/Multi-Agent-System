@@ -34,7 +34,7 @@ void ChatStateStore::setPinned(qint64 chatId, const QString &text)
     m_pinnedLoaded[chatId] = true;
 
     QDir().mkpath(QFileInfo(pinnedPath(chatId)).absolutePath());
-    QSaveFile f(pinnedPath(chatId));   // атомарная запись: файл не останется наполовину записанным
+    QSaveFile f(pinnedPath(chatId));
     if (!f.open(QIODevice::WriteOnly | QIODevice::Text)) {
         qWarning() << "[ChatState] не удалось открыть файл закреплённой инструкции для чата" << chatId;
         return;
@@ -53,7 +53,7 @@ bool ChatStateStore::pinIfLong(qint64 chatId, const QString &userText)
     return true;
 }
 
-// ---------------- журнал вызовов ----------------
+
 
 void ChatStateStore::logAction(qint64 chatId, const QString &functionName, const QVariantMap &args)
 {

@@ -182,14 +182,13 @@ void MainWindow::advanceCodeTypewriter()
         return;
     }
 
-    // убираем курсор перед вставкой, иначе символ «▌» застрянет посреди текста
     if (m_typewriterCursorDrawn) {
         m_typewriterCursorVisible = false;
         updateTypewriterCursorDisplay();
         m_typewriterCursorVisible = true;
     }
 
-    const int chunk = 2 + int(QRandomGenerator::global()->bounded(5)); // 2..6 символов
+    const int chunk = 2 + int(QRandomGenerator::global()->bounded(5));
     const int end = qMin(m_typewriterPos + chunk, int(m_typewriterFullText.size()));
 
     QTextCursor cursor(codePanelBody->document());

@@ -98,7 +98,7 @@ QJsonObject AiResult::toEnvelope() const
     return root;
 }
 
-// ---------------------------------------------------------------- OpenAI-совместимые
+
 
 class OpenAiProvider : public AiProvider {
 public:
@@ -191,7 +191,7 @@ public:
     }
 };
 
-// ---------------------------------------------------------------- Anthropic
+
 
 class AnthropicProvider : public AiProvider {
 public:

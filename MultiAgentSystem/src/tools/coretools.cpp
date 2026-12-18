@@ -104,9 +104,6 @@ void CoreTools::getFile(const ToolContext &c)
              content.isEmpty() ? QStringLiteral("(файл пуст или не найден)") : content);
 }
 
-// ---------------------------------------------------------------------------
-// плагины
-// ---------------------------------------------------------------------------
 
 void CoreTools::getPluginSkill(const ToolContext &c)
 {
@@ -178,7 +175,7 @@ void CoreTools::reqAgent(const ToolContext &c)
     m_chain->continueChain(fullPrompt, targetChat, target, c.source, imageData);
 
     if (!isOrch) {
-        // Субагент отработал: его дальнейшие результаты игнорируются
+
         m_chain->finishAgent(c.chatId, c.caller);
         return;
     }

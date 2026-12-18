@@ -26,7 +26,7 @@ bool claim(const std::shared_ptr<Waiter> &w)
     return true;
 }
 
-} // namespace
+}
 
 TelegramTools::TelegramTools(QObject *parent) : QObject(parent) {}
 
@@ -78,7 +78,6 @@ TelegramAccountClient *TelegramTools::clientFor(const QString &agentName)
 void TelegramTools::onUserMessage(const QString &agentName, qint64 tgChatId, qint64 userId,
                                   const QString &text)
 {
-    // Fail-closed: пустой список = никому нельзя
     const auto &allowed = AppConfig::instance().tgAllowedUsers();
     if (!allowed.contains(userId)) {
         qWarning() << "[TG" << agentName << "] сообщение от неразрешённого userId" << userId

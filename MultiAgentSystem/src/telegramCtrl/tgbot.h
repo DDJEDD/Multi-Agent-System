@@ -10,13 +10,12 @@
 #include <QString>
 #include <functional>
 
-#include "../agentsCtrl/agents.h"   // agents, DelayedMessage, MessageSource
+#include "../agentsCtrl/agents.h"
 
 class QNetworkAccessManager;
 class QNetworkReply;
 class QTimer;
 
-// Telegram Bot API адаптер: входящие -> agents::reqAgent, исходящие <- agents::requestSendMessagesDelayed.
 class TgBot : public QObject
 {
     Q_OBJECT
@@ -33,12 +32,12 @@ private:
     struct ChatQueue { QQueue<Task> tasks; bool busy = false; };
     struct Typing { QTimer *timer = nullptr; int ticks = 0; };
 
-    // --- вход ---
+
     void poll();
     void handleMessage(const QJsonObject &msg);
     void downloadFile(const QString &fileId, std::function<void(const QByteArray &)> cb);
 
-    // --- выход: очередь на чат, задачи идут строго по одной ---
+
     void sendMessagesDelayed(qint64 chatId, const QList<DelayedMessage> &messages);
     void sendText(qint64 chatId, const QString &text);
     void enqueue(qint64 chatId, int delayMs, Run run);
@@ -52,7 +51,6 @@ private:
     void stopTyping(qint64 chatId);
     void sendChatAction(qint64 chatId);
 
-    // --- HTTP ---
     QUrl apiUrl(const QString &method) const;
     void call(const QString &method, const QJsonObject &body, ApiCb cb,
               int timeoutMs = 20000, int attempt = 0);

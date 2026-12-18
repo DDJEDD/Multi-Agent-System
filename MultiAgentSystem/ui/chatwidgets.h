@@ -1,5 +1,5 @@
 #pragma once
-// Виджеты ленты чата. Подключать только из mainwindow_chat.cpp (классы целиком inline).
+
 #include <QComboBox>
 #include <QButtonGroup>
 #include <QLabel>
@@ -98,7 +98,6 @@ protected:
     }
 };
 
-// Сворачиваемый блок кода внутри пузыря
 class CodeBlockWidget : public QFrame
 {
 public:
@@ -216,7 +215,7 @@ private:
     bool m_expanded = false;
 };
 
-// Пузырь сообщения: всплытие + «живая» печать текста
+
 class ChatBubble : public QFrame
 {
 public:
@@ -242,7 +241,7 @@ public:
         bubble->setObjectName("bubble");
         bubble->setMaximumWidth(460);
 
-        // как в iMessage: свои сообщения — однотонный акцент, чужие — стекло; нижний угол у «хвостика» подрезан
+
         const QString bg = isUser ? kAccent : Glass::css(g.tintStrong);
         const QString border = isUser ? QString("transparent") : Glass::css(g.stroke);
         bubble->setStyleSheet(QString(
@@ -284,7 +283,6 @@ public:
             m_label->setStyleSheet(QString("color: %1; border:none; background:transparent;")
                                        .arg(isUser ? "#ffffff" : kTextMain));
 
-            // фиксируем итоговую ширину заранее, чтобы пузырь не «дёргался» во время печати
             const QFontMetrics fm(f);
             int w = 0;
             for (const QString &line : text.split('\n'))
@@ -370,7 +368,6 @@ private:
             return;
         }
 
-        // небольшие «вдохи» на знаках препинания
         const QChar last = m_text.at(m_pos - 1);
         m_timer->setInterval((last == '.' || last == '!' || last == '?' || last == '\n') ? 150
                              : (last == ',' || last == ':' || last == ';') ? 70 : 18);
@@ -394,7 +391,6 @@ private:
     bool m_codeAdded = false;
 };
 
-// Три прыгающие точки
 class TypingDots : public QWidget
 {
 public:
@@ -489,7 +485,6 @@ private:
     AgentAvatar *m_avatar = nullptr;
 };
 
-// Круглая плоская кнопка отправки
 class SendButton : public QPushButton
 {
 public:

@@ -3,8 +3,7 @@
 #include <QColor>
 #include <QList>
 
-// Палитры и цветовые токены приложения.
-// Использование в .cpp:  #include "theme.h"  +  using namespace Theme;
+
 namespace Theme {
 
 extern QString kBgWindow, kBgPanel, kBgCard, kBgInput, kBgCardHover, kBorder, kBorderSel;

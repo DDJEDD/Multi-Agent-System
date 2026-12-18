@@ -72,8 +72,6 @@ QString allowedMediaPath(const QString &raw)
         return QString();
     return canon;
 }
-
-// URL или file_id (но не путь на диске)
 bool looksRemote(const QString &ref)
 {
     return ref.startsWith("http://", Qt::CaseInsensitive)
@@ -97,7 +95,6 @@ TgBot::TgBot(agents *ag, QObject *parent)
 {
     QSettings s(AppConfig::configPath(), QSettings::IniFormat);
 
-    // Белый список: пустой = никому нельзя
     const QStringList ids = iniString(s.value("tg_bot_allowed_users")).split(',', Qt::SkipEmptyParts);
     for (const QString &id : ids)
         if (const qint64 v = id.trimmed().toLongLong())
@@ -130,7 +127,6 @@ QUrl TgBot::apiUrl(const QString &method) const
     return QUrl(QStringLiteral("https://api.telegram.org/bot%1/%2").arg(m_token, method));
 }
 
-// Токен лежит в URL, а QNetworkReply::errorString() его печатает. В лог только без токена.
 QString TgBot::redact(QString s) const
 {
     if (!m_token.isEmpty())
@@ -343,7 +339,7 @@ void TgBot::startTyping(qint64 chatId)
         t.timer = new QTimer(this);
         connect(t.timer, &QTimer::timeout, this, [this, chatId]() {
             Typing &tt = m_typing[chatId];
-            if (++tt.ticks > 15) {          // ~60 с, дальше не держим
+            if (++tt.ticks > 15) {
                 tt.timer->stop();
                 return;
             }
@@ -351,7 +347,7 @@ void TgBot::startTyping(qint64 chatId)
         });
     }
     t.ticks = 0;
-    t.timer->start(4000);                   // Telegram гасит индикатор через ~5 с
+    t.timer->start(4000);
     sendChatAction(chatId);
 }
 
@@ -426,7 +422,7 @@ void TgBot::sendMessagesDelayed(qint64 chatId, const QList<DelayedMessage> &mess
                 push([this, chatId, part](Done done) { sendChunk(chatId, part, part, done); });
         }
 
-        // code: раньше для Telegram терялся, теперь уходит отдельным блоком
+
         if (!m.code.isEmpty()) {
             for (const QString &part : splitText(m.code, kCodeChunk)) {
                 const QString html = "<pre>" + part.toHtmlEscaped() + "</pre>";
@@ -488,7 +484,7 @@ void TgBot::sendMedia(qint64 chatId, const QString &ref, const QString &caption,
                 return;
             }
             qWarning() << "[TgBot] sendPhoto:" << r.value("description").toString();
-            if (!caption.isEmpty())             // как раньше: хотя бы текст дойдёт
+            if (!caption.isEmpty())
                 sendChunk(chatId, caption, caption, done);
             else
                 done();

@@ -74,7 +74,7 @@ qreal sharedBackdropPhase()
 
 constexpr int kBackdropMargin = 6;
 
-} // namespace
+}
 
 AnimatedBackdrop::AnimatedBackdrop(QWidget *parent)
     : QWidget(parent)
@@ -142,7 +142,7 @@ const QImage &AnimatedBackdrop::lowRes()
     const bool stale = m_low.isNull() || m_lowForSize != size()
                        || (animated && (!m_lowClock.isValid() || m_lowClock.elapsed() > 90));
     if (stale) {
-        constexpr int kDiv = 6;                    // чем больше, тем сильнее размытие
+        constexpr int kDiv = 6;
         const int w = qMax(1, width());
         const int h = qMax(1, height());
         m_low = QImage(qMax(1, w / kDiv), qMax(1, h / kDiv), QImage::Format_ARGB32_Premultiplied);
@@ -305,7 +305,6 @@ NetworkBackdrop::NetworkBackdrop(Surface surface, QWidget *parent)
 {
     QSettings settings(QString(APP_SRC_DIR) + "/config.ini", QSettings::IniFormat);
     m_mode = settings.value("backdrop_mode", "gradient").toString();
-    // сетку узлов убрали: поверх стекла анимируется только «звездопад»
     m_enabled = (m_mode == "starfall") && settings.value("backdrop_animation", true).toBool();
 
     m_timer = new QTimer(this);
@@ -327,11 +326,11 @@ void NetworkBackdrop::paintEvent(QPaintEvent *)
     case Surface::Panel:  inset = 7; radius = 34;  strength = 1.0;  break;
     case Surface::Window: inset = 7; radius = 34;  strength = 0.8;  break;
     case Surface::Card:   inset = 0; radius = 26;  strength = 0.55; break;
-    case Surface::Pill:   inset = 0; radius = 999; strength = 0.9;  break; // полная капсула
+    case Surface::Pill:   inset = 0; radius = 999; strength = 0.9;  break;
     }
 
     const QRectF r = QRectF(rect()).adjusted(inset, inset, -inset, -inset);
-    if (r.width() < 8 || r.height() < 8)      // схлопнутая панель кода
+    if (r.width() < 8 || r.height() < 8)
         return;
 
     AnimatedBackdrop *bd = nullptr;
@@ -349,7 +348,7 @@ void NetworkBackdrop::paintEvent(QPaintEvent *)
         Glass::paint(painter, r, radius, strength, QImage(), QRectF());
     }
 
-    if (m_glow > 0.001) {                       // фокус поля ввода: тонкое кольцо, без «неона»
+    if (m_glow > 0.001) {
         painter.setBrush(Qt::NoBrush);
         QColor halo(kAccent);
         halo.setAlphaF(float(0.14 * m_glow));
@@ -416,7 +415,6 @@ void NetworkBackdrop::paintStarfall(QPainter &painter)
     }
 }
 
-// Сетка узлов больше не используется в интерфейсе; метод оставлен, чтобы не менять заголовок.
 void NetworkBackdrop::paintNodes(QPainter &painter)
 {
     Q_UNUSED(painter);

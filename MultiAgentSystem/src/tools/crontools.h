@@ -8,7 +8,6 @@ class CronWorker;
 class ToolDispatcher;
 struct ToolContext;
 
-// Функции cronAdd / cronList / cronRemove поверх CronWorker.
 class CronTools : public QObject
 {
     Q_OBJECT

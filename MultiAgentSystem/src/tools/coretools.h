@@ -10,7 +10,6 @@ class ToolChain;
 class ToolDispatcher;
 struct ToolContext;
 
-// Базовые инструменты ядра: управление агентами, инструкция плагина, делегирование.
 class CoreTools : public QObject
 {
     Q_OBJECT

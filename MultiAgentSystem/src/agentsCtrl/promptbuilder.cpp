@@ -83,8 +83,6 @@ PromptBuilder::Result PromptBuilder::build(const QString &userText, qint64 chatI
     Result r;
     const QString role = roleFor(agentName);
 
-    // Порядок маскирования важен (нумерация в таблице): сначала текст пользователя,
-    // потом system prompt, потом история.
     r.table = m_maskTables.value(chatId);
     r.maskedUser = maskKeep(userText, r.table);
 
@@ -102,7 +100,6 @@ PromptBuilder::Result PromptBuilder::build(const QString &userText, qint64 chatI
         req.messages.append(m);
     };
 
-    // История из History/<chatId>.jsonl
     const auto oldPairs = FileManager::GetOldPairs(chatId, 10);
     r.historyPairs = oldPairs.size();
     for (const auto &e : oldPairs) {

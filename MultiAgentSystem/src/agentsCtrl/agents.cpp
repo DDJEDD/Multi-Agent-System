@@ -21,13 +21,11 @@
 #include <QSettings>
 #include <QTimer>
 
-// Текст ответа модели из конверта AiResult::toEnvelope()
 static QString responseText(const QJsonObject &r)
 {
     return r["choices"].toArray().at(0).toObject()["message"].toObject()["content"].toString();
 }
 
-// Пока здесь; позже уедет в ResponseDispatcher вместе с handleMessagesPayload
 static AggregatedMessages MessageAggregator(const QVariantList &msgList)
 {
     AggregatedMessages result;
@@ -71,10 +69,6 @@ static AggregatedMessages MessageAggregator(const QVariantList &msgList)
     return result;
 }
 
-// ---------------------------------------------------------------------------
-// создание и связывание компонентов
-// ---------------------------------------------------------------------------
-
 agents::agents(QObject *parent) : QObject(parent)
 {
     qInfo() << "[Agents] создан:" << this;
@@ -93,7 +87,6 @@ agents::agents(QObject *parent) : QObject(parent)
     m_dispatcher = new ToolDispatcher(m_chain, m_state, m_skills, this);
     m_cron = new CronWorker(this);
 
-    // Инструменты регистрируются в диспетчере
     m_core = new CoreTools(m_repo, m_state, m_skills, m_chain, this);
     m_core->registerTo(*m_dispatcher);
     m_cmd = new CmdTool(this);
@@ -107,7 +100,6 @@ agents::agents(QObject *parent) : QObject(parent)
     m_tg = new TelegramTools(this);
     m_tg->registerTo(*m_dispatcher);
 
-    // Цепочка просит новый запрос к модели
     connect(m_chain, &ToolChain::nextRequest, this,
             [this](const QString &text, qint64 chatId, const QString &agent,
                    MessageSource src, const QByteArray &img) {
@@ -115,35 +107,26 @@ agents::agents(QObject *parent) : QObject(parent)
             });
     connect(m_chain, &ToolChain::errorOccurred, this, &agents::requestError);
 
-    // Диспетчер
     connect(m_dispatcher, &ToolDispatcher::thinkingContext, this, &agents::requestThinkingContext);
     connect(m_dispatcher, &ToolDispatcher::messagesReady, this,
             [this](const QVariantMap &args, qint64 chatId, const QString &caller, MessageSource src) {
                 handleMessagesPayload(args, chatId, caller, m_state->lastUserText(chatId), src);
             });
 
-    // Входящие от Telegram-юзербота.
-    // TODO: заменить Telegram на отдельный MessageSource::TelegramUser, иначе respond уйдёт в TgBot
     connect(m_tg, &TelegramTools::incoming, this,
             [this](const QString &agent, qint64 chatId, const QString &prompt) {
                 reqAgent(prompt, chatId, agent, MessageSource::Telegram, 0);
             });
 
-    // Репозиторий -> закрыть Telegram-клиентов удалённых и переименованных агентов
     connect(m_repo, &AgentRepository::agentRemoved, m_tg, &TelegramTools::dropClient);
     connect(m_repo, &AgentRepository::agentRenamed, this,
             [this](const QString &oldName, const QString &) { m_tg->dropClient(oldName); });
 
     connect(m_cron, &CronWorker::jobDue, this, &agents::onCronJobDue);
 
-    // Запускаем только когда всё создано и связано
     m_tg->start(m_repo->list());
     m_cron->start();
 }
-
-// ---------------------------------------------------------------------------
-// настройки AI и делегаты для UI
-// ---------------------------------------------------------------------------
 
 void agents::reloadAi()
 {
@@ -184,12 +167,6 @@ void agents::editFile(const QString &agentName, const QString &content, const QS
     m_repo->writeFile(agentName, fileToEdit, content);
 }
 
-// ---------------------------------------------------------------------------
-// доставка пользователю
-// ---------------------------------------------------------------------------
-
-// Единственное место, где решается, в какой канал уходит ответ.
-// Неизвестный источник молча ничего не отправляет.
 void agents::deliver(qint64 chatId, MessageSource src, const QList<DelayedMessage> &msgs)
 {
     if (chatId == 0 || msgs.isEmpty())
@@ -200,7 +177,6 @@ void agents::deliver(qint64 chatId, MessageSource src, const QList<DelayedMessag
         emit requestSendMessagesToUIDelayed(chatId, msgs);
 }
 
-// Ошибку видят и логи/сигнал, и пользователь в UI
 void agents::reportError(const QString &type, const QString &msg, qint64 chatId, MessageSource src)
 {
     qWarning() << "[Agents]" << type << msg;
@@ -212,10 +188,6 @@ void agents::reportError(const QString &type, const QString &msg, qint64 chatId,
         deliver(chatId, src, {m});
     }
 }
-
-// ---------------------------------------------------------------------------
-// конвейер запроса
-// ---------------------------------------------------------------------------
 
 void agents::reqAgent(const QString &userText, qint64 chatId, const QString &agentName,
                       MessageSource source, int retryCount, const QByteArray &imageData)
@@ -368,7 +340,6 @@ void agents::checkreq(const QJsonObject &response, qint64 chatId, const MaskTabl
     const QString role = roleFor(agentName);
     const QList<AgentCall> &calls = *optCalls;
 
-    // Сколько результатов инструментов ждать, прежде чем снова спросить модель
     int expected = 0;
     for (const AgentCall &c : calls)
         if (c.functionName != "respond")

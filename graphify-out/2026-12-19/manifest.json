@@ -1,0 +1,320 @@
+{
+  "MCP_Agent_/Funnels/ab6c2406-1789-436c-87f1-c1215775c28b.json": {
+    "mtime": 1795863497.0291128,
+    "seen": 1797675360.112154,
+    "ast_hash": "a04a10510b3cb9c4abeed99f50f0e180",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/PLUGINS/ffmpeg/ffmpeg_plugin.py": {
+    "mtime": 1797675271.583219,
+    "seen": 1797675360.112159,
+    "ast_hash": "72da0a1df244a3308435d8ceb56f0a37",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/PLUGINS/googleFlow/gflow_plugin.py": {
+    "mtime": 1795859772.06798,
+    "seen": 1797675360.112162,
+    "ast_hash": "cf307d2fad17d559c47c5d81bc46287d",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/PLUGINS/inworldportal/manifest.json": {
+    "mtime": 1795859772.1115553,
+    "seen": 1797675360.112163,
+    "ast_hash": "17c277af9a12895a71c074d99e9c9ef3",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/agents.cpp": {
+    "mtime": 1795859772.1175528,
+    "seen": 1797675360.112164,
+    "ast_hash": "92fd4f2febb8fc849ae21607561e1387",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/agents.h": {
+    "mtime": 1795859772.1182897,
+    "seen": 1797675360.1121652,
+    "ast_hash": "f765e057ae7d8dc8131fbc72d1215fa6",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/aimanager.cpp": {
+    "mtime": 1795859772.1185207,
+    "seen": 1797675360.112166,
+    "ast_hash": "96123582488b768169ea6241f1bc6f05",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/aimanager.h": {
+    "mtime": 1795859772.1186342,
+    "seen": 1797675360.112167,
+    "ast_hash": "2299fe9c9c454048d37fb9c6f9657267",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/aiprovider.cpp": {
+    "mtime": 1795859772.1187778,
+    "seen": 1797675360.112169,
+    "ast_hash": "f597be0f9b031156ec574ea5679570bc",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/aiprovider.h": {
+    "mtime": 1795859772.118891,
+    "seen": 1797675360.11217,
+    "ast_hash": "e2ff74f6ffb6c77041037b05ffe32ffd",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/calllog.cpp": {
+    "mtime": 1795861562.7808306,
+    "seen": 1797675360.112171,
+    "ast_hash": "a0ab6e97ddee6c9f59de39305dfed3e3",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/calllog.h": {
+    "mtime": 1795861562.780968,
+    "seen": 1797675360.1121721,
+    "ast_hash": "b0c39c7d36ed84f30c1702cc386cee92",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/config.cpp": {
+    "mtime": 1795859772.1189833,
+    "seen": 1797675360.112173,
+    "ast_hash": "0932ae8dde549c1a39c12422e7462d86",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/config.h": {
+    "mtime": 1795859772.119088,
+    "seen": 1797675360.112174,
+    "ast_hash": "de2db047da2c1aa277d34a1b3cc6ddde",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/filemanager.cpp": {
+    "mtime": 1795859772.1195502,
+    "seen": 1797675360.112175,
+    "ast_hash": "dce3e2a54e183ff406ecad64c2419bf9",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/filemanager.h": {
+    "mtime": 1795859772.1196525,
+    "seen": 1797675360.1121762,
+    "ast_hash": "f341613863bc69d1155e5d7c06f0349c",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/inworldportal.cpp": {
+    "mtime": 1795859772.1198962,
+    "seen": 1797675360.112177,
+    "ast_hash": "803c90c4ba40fcca4d860c282ec6b34b",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/inworldportal.h": {
+    "mtime": 1795859772.1200006,
+    "seen": 1797675360.1121778,
+    "ast_hash": "16dcb86f4eab08dc198ba378f08bed4f",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/jsonparser.cpp": {
+    "mtime": 1795859772.1201591,
+    "seen": 1797675360.112179,
+    "ast_hash": "803812f2867e975ec8bfd2182ea029d7",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/jsonparser.h": {
+    "mtime": 1795859772.1203132,
+    "seen": 1797675360.11218,
+    "ast_hash": "8fdad6e9ed536f1b2d04f791bbb803ab",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/liquidglass.h": {
+    "mtime": 1795859772.1438684,
+    "seen": 1797675360.112182,
+    "ast_hash": "43feedd5739f12b0b4f55a446c747818",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/main.cpp": {
+    "mtime": 1795859772.1439753,
+    "seen": 1797675360.112183,
+    "ast_hash": "cca36e975ef57be79f04e7371960b3c2",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/mainwindow.cpp": {
+    "mtime": 1797675177.816127,
+    "seen": 1797675360.112184,
+    "ast_hash": "9195350f9a2b7dccd8ce8e1144767aaa",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/mainwindow.h": {
+    "mtime": 1797675176.080294,
+    "seen": 1797675360.112185,
+    "ast_hash": "e747aca91d52e69cdad878da194fb39e",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/mediaeditor.cpp": {
+    "mtime": 1797675273.3916113,
+    "seen": 1797675360.1121862,
+    "ast_hash": "ca330ed1870c8650e7329e6d610dc92a",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/mediaeditor.h": {
+    "mtime": 1797675051.1264079,
+    "seen": 1797675360.112187,
+    "ast_hash": "acb0437aa4fa5a784984bf91670edac3",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/phonenumber.cpp": {
+    "mtime": 1795859772.1450117,
+    "seen": 1797675360.1121879,
+    "ast_hash": "6724c160be19e296f82ad75f1d784d6d",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/phonenumber.h": {
+    "mtime": 1795859772.1451213,
+    "seen": 1797675360.1121888,
+    "ast_hash": "44f8f75574bad69e4d1393150f14759d",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/requests.cpp": {
+    "mtime": 1795859772.1466866,
+    "seen": 1797675360.11219,
+    "ast_hash": "5765eb73051b86ac4ae144aa90c209bb",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/requests.h": {
+    "mtime": 1795859772.1467862,
+    "seen": 1797675360.112191,
+    "ast_hash": "a8dfd831a0e5eb3099103515968d479c",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/skillmanager.cpp": {
+    "mtime": 1795859772.1468928,
+    "seen": 1797675360.112192,
+    "ast_hash": "9f314cd3761a418d1b29d51cc95e8f38",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/skillmanager.h": {
+    "mtime": 1795859772.147008,
+    "seen": 1797675360.112193,
+    "ast_hash": "5d6c31ca43c53e9164d3ea1954133154",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/telegramaccountclient.cpp": {
+    "mtime": 1795859772.2499638,
+    "seen": 1797675360.112194,
+    "ast_hash": "e613b0f2d21303ff1caba51fbea5f4d8",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/telegramaccountclient.h": {
+    "mtime": 1795859772.2501493,
+    "seen": 1797675360.112195,
+    "ast_hash": "a7b28d39376433759d3c3e24d3092e39",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/tgbot.cpp": {
+    "mtime": 1795859772.250411,
+    "seen": 1797675360.1121972,
+    "ast_hash": "cb80a6cfe03b889c1d1bdfc636a40aa2",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/tgbot.h": {
+    "mtime": 1795859772.250536,
+    "seen": 1797675360.1121979,
+    "ast_hash": "9e90761e2ec44e341c86a94388e43d0f",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/tokenstats.cpp": {
+    "mtime": 1795861562.7874212,
+    "seen": 1797675360.1121988,
+    "ast_hash": "12cadd8dccaa0ae7c51ac42529a162a6",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/tokenstats.h": {
+    "mtime": 1795861562.7875378,
+    "seen": 1797675360.1122,
+    "ast_hash": "5b80bcd062b1490e64deeec5640bd73c",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/workflowcanvas.cpp": {
+    "mtime": 1795863532.5044873,
+    "seen": 1797675360.112201,
+    "ast_hash": "15fe4afe1c6e6619ac0fd9f0cd6aeec2",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/workflowcanvas.h": {
+    "mtime": 1795863495.0359204,
+    "seen": 1797675360.112202,
+    "ast_hash": "e1e08d2c77e87dd9af818db9bd761698",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/Agents/\u0413\u043b\u0430\u0432\u043d\u044b\u0439 \u0430\u0433\u0435\u043d\u0442/min_info.md": {
+    "mtime": 1795859771.9554973,
+    "seen": 1797675360.112204,
+    "ast_hash": "ad0ed2234b369cd32bc9ee89631e8b62",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/Agents/\u0413\u043b\u0430\u0432\u043d\u044b\u0439 \u0430\u0433\u0435\u043d\u0442/soul.md": {
+    "mtime": 1795859771.9556098,
+    "seen": 1797675360.112205,
+    "ast_hash": "9e5d8622024298197663e2e8405f88a9",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/Agents/\u0413\u043b\u0430\u0432\u043d\u044b\u0439 \u0430\u0433\u0435\u043d\u0442/system_prompt.md": {
+    "mtime": 1795859771.9558744,
+    "seen": 1797675360.1122072,
+    "ast_hash": "e1d1ed65d512c50fb590d80e1c7d1331",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/Funnels/current.txt": {
+    "mtime": 1797675303.9955711,
+    "seen": 1797675360.112208,
+    "ast_hash": "dfafd36830395d30f94d29a7dac965ed",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/PLUGINS/ffmpeg/SKILL.md": {
+    "mtime": 1797675244.823636,
+    "seen": 1797675360.1122088,
+    "ast_hash": "9c1a8a317299945611993c9eb4762bb8",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/PLUGINS/ffmpeg/manifest.md": {
+    "mtime": 1797675242.9224572,
+    "seen": 1797675360.11221,
+    "ast_hash": "e340b3c95ac0220e43c76b40bf25e2ff",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/PLUGINS/googleFlow/SKILL.md": {
+    "mtime": 1795859772.0677245,
+    "seen": 1797675360.112211,
+    "ast_hash": "ce6fb124bd7d516b58516fe7abc349ff",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/PLUGINS/googleFlow/manifest.md": {
+    "mtime": 1795859772.0681245,
+    "seen": 1797675360.112212,
+    "ast_hash": "88dca1f7e748134fbb89e21d9d9b4390",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/PLUGINS/inworldportal/SKILL.md": {
+    "mtime": 1795859772.1013722,
+    "seen": 1797675360.112213,
+    "ast_hash": "98e409430c290723c85bb14a68a9873f",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/PLUGINS/inworldportal/manifest.md": {
+    "mtime": 1795859772.11172,
+    "seen": 1797675360.112214,
+    "ast_hash": "ff743bb298d386d0a9ab36e4e3d48628",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/SYSTEM_PROMPT_REQUIRED.md": {
+    "mtime": 1795859772.1164238,
+    "seen": 1797675360.112215,
+    "ast_hash": "9b9344b3c318de31d81be5944340458c",
+    "semantic_hash": ""
+  },
+  "MCP_Agent_/prompt.md": {
+    "mtime": 1795859772.1464264,
+    "seen": 1797675360.112216,
+    "ast_hash": "30191bead153f82c1bff71cc8bb66eac",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795861562.7879102,
+    "seen": 1797675360.1122172,
+    "ast_hash": "7418be65df649937828f882092a3042b",
+    "semantic_hash": ""
+  }
+}

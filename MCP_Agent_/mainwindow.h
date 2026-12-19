@@ -38,6 +38,7 @@ class QShowEvent;
 class QPlainTextEdit;
 class GlassSegmentedControl;
 class WorkflowCanvas;
+class MediaStudio;
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -345,6 +346,11 @@ private slots:
     void openMainAgentSettings();
     void openSubagentSettings(const QString &id);
     void refreshWorkflow();
+    void openMediaInStudio(const QStringList &paths);
+    void attachChatFiles();
+    void sendChatAttachmentsToStudio();
+    void refreshAttachRow();
+    void applyWorkspaceChrome(int index);
 
 private:
     struct ChatEntry {
@@ -410,8 +416,10 @@ private:
     QString m_activeAgentId;
     int m_subagentSeq = 0;
     bool m_agentListCollapsed = false;
+    bool m_collapsedForMedia = false;
     bool m_introPlayed = false;
     int m_workspaceMode = 0;
+    QStringList m_chatAttachments;
 
     QMap<QString, SubagentCard *> m_cards;
     QMap<QString, QList<ChatEntry>> m_histories;
@@ -428,6 +436,7 @@ private:
     QStackedWidget *workspaceStack = nullptr;
     GlassSegmentedControl *workspaceSwitch = nullptr;
     WorkflowCanvas *workflowCanvas = nullptr;
+    MediaStudio *mediaStudio = nullptr;
 
     // --- sidebar ---
     QWidget *sidebarPanel = nullptr;
@@ -484,6 +493,10 @@ private:
     QPropertyAnimation *inputGlowAnim = nullptr;
     QPlainTextEdit *messageInput = nullptr;
     QPushButton *sendButton = nullptr;
+    QWidget *attachHost = nullptr;
+    QHBoxLayout *attachLayout = nullptr;
+    QPushButton *attachButton = nullptr;
+    QPushButton *studioFromChatButton = nullptr;
 };
 
 #endif // MAINWINDOW_H

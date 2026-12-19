@@ -1,0 +1,23 @@
+{
+  "0": "moc_mainwindow.cpp",
+  "1": "moc_telegramaccountclient.cpp",
+  "2": "moc_workflowcanvas.cpp",
+  "3": "moc_agents.cpp",
+  "4": "Call",
+  "5": "QString",
+  "6": "moc_mediastudio.cpp",
+  "7": "moc_aimanager.cpp",
+  "8": "QMetaObject",
+  "9": "moc_mediaeditor.cpp",
+  "10": "moc_phonenumber.cpp",
+  "11": "moc_skillmanager.cpp",
+  "12": "moc_tgbot.cpp",
+  "13": "Ui_MainWindow",
+  "14": "Агент 1/soul.md",
+  "15": "Агент 1/system_prompt.md",
+  "16": "Главный агент/soul.md",
+  "17": "Главный агент/system_prompt.md",
+  "18": "Агент 1/min_info.md",
+  "19": "Главный агент/min_info.md",
+  "20": "moc_predefs.h"
+}

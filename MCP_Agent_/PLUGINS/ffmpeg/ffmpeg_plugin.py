@@ -61,8 +61,9 @@ from pathlib import Path
 
 WIN = sys.platform == "win32"
 CREATE_NO_WINDOW = 0x08000000
-VIDEO_EXT = {".mp4", ".mov", ".webm", ".mkv"}
+VIDEO_EXT = {".mp4", ".mov", ".webm", ".mkv", ".m4v", ".avi"}
 AUDIO_EXT = {".mp3", ".wav", ".m4a", ".aac", ".ogg", ".opus", ".flac"}
+IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff", ".gif"}
 XFADE = {"fade", "fadeblack", "fadewhite", "fadegrays", "dissolve", "pixelize",
          "wipeleft", "wiperight", "wipeup", "wipedown",
          "slideleft", "slideright", "slideup", "slidedown",
@@ -426,8 +427,174 @@ def load_local_ini():
         return {}
 
 
+def make_ctx(req):
+    cx = req.get("context") if isinstance(req.get("context"), dict) else {}
+    cfg = cx.get("settings") if isinstance(cx.get("settings"), dict) else {}
+    if not cfg:
+        cfg = load_local_ini()
+    ctx = Ctx()
+    ctx.ffmpeg = str(cfg.get("ffmpeg_path") or "ffmpeg").strip()
+    ctx.ffprobe = str(cfg.get("ffprobe_path") or "ffprobe").strip()
+    ctx.font = str(cfg.get("font_name") or "Arial").strip()
+    ctx.fonts_dir = str(cfg.get("fonts_dir") or "").strip()
+    ctx.roots = []
+    for part in str(cfg.get("input_roots") or "").split(";"):
+        if part.strip():
+            try:
+                ctx.roots.append(Path(part.strip()).expanduser().resolve())
+            except OSError:
+                pass
+    ctx.timeout = as_int(cfg.get("timeout_s"), 900, 60, 7200)
+    ctx.cfg = cfg
+    data_dir = cx.get("dataDir")
+    if not data_dir:
+        reply(False, "в context нет dataDir")
+    ctx.data_dir = Path(str(data_dir))
+    ctx.out_dir = ctx.data_dir / "out"
+    try:
+        ctx.out_dir.mkdir(parents=True, exist_ok=True)
+    except OSError as e:
+        reply(False, "не удалось создать папку вывода: %s" % e)
+    return ctx
+
+
+def probe_media(args, ctx):
+    raw = args.get("path") or args.get("file")
+    if not raw:
+        reply(False, "нужен path к файлу")
+    path = Path(str(raw)).expanduser()
+    try:
+        path = path.resolve()
+    except OSError:
+        reply(False, "недопустимый путь")
+    if not path.is_file():
+        reply(False, "файл не найден: %s" % path)
+    ext = path.suffix.lower()
+    if ext in IMAGE_EXT:
+        reply(True, "фото: %s" % path)
+    if ext not in VIDEO_EXT and ext not in AUDIO_EXT:
+        reply(False, "неподдерживаемый тип файла %s" % ext)
+    dur, has_audio, has_video = probe(path, ctx)
+    kind = "видео" if has_video else "звук"
+    reply(True, "%s: %s, %.2f с, звук: %s" % (kind, path, dur, "да" if has_audio else "нет"))
+
+
+def edit_photo(args, ctx):
+    raw = args.get("path") or args.get("file")
+    if not raw:
+        reply(False, "нужен path к фото")
+    src = check_file(raw, IMAGE_EXT, "фото", ctx)
+    raw_name = str(args.get("output") or (src.stem + "_edit.jpg")).strip()
+    out_name = re.sub(r"[^\w\-.]", "_", raw_name).lstrip(".") or (src.stem + "_edit.jpg")
+    if Path(out_name).suffix.lower() not in IMAGE_EXT:
+        out_name += ".jpg"
+    dst = unique_path(ctx.out_dir, out_name[:80] if len(out_name) < 80 else Path(out_name).stem[:70] + Path(out_name).suffix)
+
+    filters = []
+    if as_bool(args.get("flipH"), False):
+        filters.append("hflip")
+    if as_bool(args.get("flipV"), False):
+        filters.append("vflip")
+    rotate = as_int(args.get("rotate"), 0, -270, 270)
+    rotate = ((rotate % 360) + 360) % 360
+    if rotate == 90:
+        filters.append("transpose=1")
+    elif rotate == 270:
+        filters.append("transpose=2")
+    elif rotate == 180:
+        filters.append("transpose=1,transpose=1")
+
+    crop = args.get("crop") if isinstance(args.get("crop"), dict) else None
+    if crop:
+        filters.append("crop=iw*%.4f:ih*%.4f:iw*%.4f:ih*%.4f" % (
+            as_num(crop.get("w"), 1, 0.05, 1),
+            as_num(crop.get("h"), 1, 0.05, 1),
+            as_num(crop.get("x"), 0, 0, 0.95),
+            as_num(crop.get("y"), 0, 0, 0.95)))
+
+    grade = args.get("grade") if isinstance(args.get("grade"), dict) else args
+    exposure = as_num(grade.get("exposure"), 0, -2, 2)
+    contrast = as_num(grade.get("contrast"), 0, -60, 60)
+    saturation = as_num(grade.get("saturation"), 0, -80, 80)
+    warmth = as_num(grade.get("warmth"), 0, -50, 50)
+    brightness = max(-0.4, min(0.4, exposure * 0.08))
+    filters.append("eq=brightness=%.3f:contrast=%.3f:saturation=%.3f" % (
+        brightness, max(0.4, min(1.8, 1.0 + contrast / 100.0)),
+        max(0.0, min(2.2, 1.0 + saturation / 100.0))))
+    if abs(warmth) > 0.4:
+        filters.append("colorbalance=rs=%.3f:bs=%.3f" % (warmth / 120.0, -warmth / 120.0))
+    vignette = as_num(grade.get("vignette"), 0, 0, 80)
+    if vignette > 1:
+        filters.append("vignette=PI/%.2f" % max(3.0, 8.0 - vignette / 16.0))
+    sharpen = as_num(grade.get("sharpen"), 0, 0, 60)
+    if sharpen > 1:
+        filters.append("unsharp=5:5:%.2f" % max(0.2, min(1.6, sharpen / 40.0)))
+    blur = as_num(grade.get("blur"), 0, 0, 40)
+    if blur > 1:
+        filters.append("boxblur=%d:1" % max(1, min(6, int(blur / 8.0))))
+
+    width = as_int(args.get("width"), 0, 0, 7680)
+    height = as_int(args.get("height"), 0, 0, 7680)
+    if width >= 16 and height >= 16:
+        fit = str(args.get("fit") or "cover").strip().lower()
+        if fit == "contain":
+            filters.append("scale=%d:%d:force_original_aspect_ratio=decrease,pad=%d:%d:(ow-iw)/2:(oh-ih)/2:black"
+                           % (width, height, width, height))
+        else:
+            filters.append("scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d"
+                           % (width, height, width, height))
+
+    text = str(args.get("text") or "").strip()
+    text_note = ""
+    if text:
+        try:
+            _, filters_out, _, _ = run_cmd([ctx.ffmpeg, "-hide_banner", "-filters"], 20)
+        except OSError:
+            filters_out = ""
+        if "drawtext" in (filters_out or ""):
+            font = None
+            for candidate in (
+                "/System/Library/Fonts/Supplemental/Arial.ttf",
+                "/Library/Fonts/Arial.ttf",
+                "C:/Windows/Fonts/arial.ttf",
+            ):
+                if Path(candidate).is_file():
+                    font = candidate
+                    break
+            if font:
+                safe = text.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
+                filters.append(
+                    "drawtext=fontfile='%s':text='%s':fontsize=64:fontcolor=white:x=(w-text_w)/2:y=h*0.82:borderw=2:bordercolor=black@0.55"
+                    % (fesc(font), safe))
+            else:
+                text_note = " Надпись пропущена: не найден шрифт."
+        else:
+            text_note = " Надпись пропущена: в этой сборке ffmpeg нет drawtext. В студии приложения надпись ставится отдельно."
+
+    cmd = [ctx.ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(src)]
+    if filters:
+        cmd += ["-vf", ",".join(filters)]
+    cmd += ["-frames:v", "1", str(dst)]
+    try:
+        code, out, err, timed_out = run_cmd(cmd, min(ctx.timeout, 180))
+    except OSError:
+        reply(False, "ffmpeg не найден, проверьте ffmpeg_path в config.ini")
+    if timed_out:
+        reply(False, "ffmpeg не уложился во время")
+    if code != 0 or not dst.is_file():
+        reply(False, "не удалось обработать фото: %s" % clean_tail(err or out))
+    reply(True, "Готово, файл: %s%s" % (dst, text_note))
+
+
 def handle(req):
-    if req.get("function") != "renderVideo":
+    fn = req.get("function")
+    if fn in ("probeMedia", "editPhoto"):
+        args = req.get("args") if isinstance(req.get("args"), dict) else {}
+        ctx = make_ctx(req)
+        if fn == "probeMedia":
+            probe_media(args, ctx)
+        edit_photo(args, ctx)
+    if fn != "renderVideo":
         reply(False, "неизвестная функция " + str(req.get("function")))
     args = req.get("args") if isinstance(req.get("args"), dict) else {}
     cx = req.get("context") if isinstance(req.get("context"), dict) else {}

@@ -2,6 +2,7 @@
 #include "ui_mainwindow.h"
 #include "liquidglass.h"
 #include "workflowcanvas.h"
+#include "mediastudio.h"
 #include <QComboBox>
 #include <QButtonGroup>
 #include <QLabel>
@@ -1188,11 +1189,13 @@ class ChatBubble : public QFrame
 public:
     ChatBubble(const QString &author, const QString &text, const QString &time,
                bool isUser, const QString &code, bool typewriter,
-               std::function<void()> onGrow, QWidget *parent = nullptr)
+               std::function<void()> onGrow, QWidget *parent = nullptr,
+               std::function<void(const QStringList &)> onStudio = {})
         : QFrame(parent)
         , m_text(text)
         , m_code(code)
         , m_onGrow(std::move(onGrow))
+        , m_onStudio(std::move(onStudio))
     {
         const auto &g = Glass::tokens();
 
@@ -1258,6 +1261,22 @@ public:
             m_label->setMinimumWidth(qMin(w + 12, 420));
 
             m_bubbleLayout->addWidget(m_label);
+        }
+
+        const QStringList mediaPaths = MediaStudio::mediaPathsInText(text);
+        if (!mediaPaths.isEmpty() && m_onStudio) {
+            auto *studioBtn = new QPushButton(QStringLiteral("В студию"), bubble);
+            studioBtn->setCursor(Qt::PointingHandCursor);
+            studioBtn->setStyleSheet(QStringLiteral(
+                "QPushButton { color: %1; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18);"
+                " border-radius: 10px; padding: 4px 10px; font-size: 12px; font-weight: 600; }"
+                "QPushButton:hover { background: rgba(255,255,255,0.2); }")
+                                         .arg(isUser ? QStringLiteral("#ffffff") : kTextMain));
+            connect(studioBtn, &QPushButton::clicked, this, [this, mediaPaths]() {
+                if (m_onStudio)
+                    m_onStudio(mediaPaths);
+            });
+            m_bubbleLayout->addWidget(studioBtn, 0, Qt::AlignLeft);
         }
 
         if (isUser) {
@@ -1352,6 +1371,7 @@ private:
     QString m_text;
     QString m_code;
     std::function<void()> m_onGrow;
+    std::function<void(const QStringList &)> m_onStudio;
     QHBoxLayout *m_outer = nullptr;
     QVBoxLayout *m_bubbleLayout = nullptr;
     QLabel *m_label = nullptr;
@@ -1561,7 +1581,8 @@ MainWindow::MainWindow(agents *agentManager, QWidget *parent)
             this, &MainWindow::handleThinkingContext);
 
     setWindowTitle("Agent Console");
-    resize(1120, 720);
+    resize(1360, 840);
+    setMinimumSize(1100, 720);
     setStyleSheet(QString("QMainWindow { background-color: %1; }").arg(kBgWindow));
 
     m_mainAgentName = "Главный агент";
@@ -2027,6 +2048,8 @@ void MainWindow::performUiRebuild()
 
     refreshWorkflow();
     updateTypingIndicator();
+    refreshAttachRow();
+    applyWorkspaceChrome(m_workspaceMode);
 }
 
 void MainWindow::buildUi()
@@ -2104,10 +2127,10 @@ QWidget *MainWindow::buildMainView()
 
     auto *switchRow = new QHBoxLayout();
     switchRow->setContentsMargins(0, 0, 0, 0);
-    workspaceSwitch = new GlassSegmentedControl({QStringLiteral("Чат"), QStringLiteral("Схема")},
+    workspaceSwitch = new GlassSegmentedControl({QStringLiteral("Чат"), QStringLiteral("Схема"), QStringLiteral("Медиа")},
                                                 workflowPalette, column);
-    workspaceSwitch->setFixedSize(320, 36);
-    workspaceSwitch->setToolTip(QStringLiteral("Чат с агентом или схема оркестрации"));
+    workspaceSwitch->setFixedSize(420, 36);
+    workspaceSwitch->setToolTip(QStringLiteral("Чат, схема оркестрации или студия фото и видео"));
     switchRow->addStretch(1);
     switchRow->addWidget(workspaceSwitch);
     switchRow->addStretch(1);
@@ -2125,14 +2148,25 @@ QWidget *MainWindow::buildMainView()
     schemaLayout->addWidget(workflowCanvas);
     workspaceStack->addWidget(schemaGlass);
 
+    auto *mediaGlass = new NetworkBackdrop(NetworkBackdrop::Surface::Window, workspaceStack);
+    auto *mediaLayout = new QVBoxLayout(mediaGlass);
+    mediaLayout->setContentsMargins(8, 8, 8, 8);
+    mediaLayout->setSpacing(0);
+    mediaStudio = new MediaStudio(workflowPalette, mediaGlass);
+    mediaLayout->addWidget(mediaStudio);
+    workspaceStack->addWidget(mediaGlass);
+
     workspaceSwitch->setCurrentIndex(m_workspaceMode, false);
     workspaceStack->setCurrentIndex(m_workspaceMode);
     connect(workspaceSwitch, &GlassSegmentedControl::currentChanged, this, [this](int index) {
         m_workspaceMode = index;
         if (workspaceStack)
             workspaceStack->setCurrentIndex(index);
+        applyWorkspaceChrome(index);
         if (index == 1)
             refreshWorkflow();
+        if (index == 2 && mediaStudio)
+            mediaStudio->activate();
     });
 
     columnLayout->addWidget(workspaceStack, 1);
@@ -2463,6 +2497,13 @@ QWidget *MainWindow::buildChatArea()
 
     layout->addWidget(thinkingChip, 0, Qt::AlignLeft);
 
+    attachHost = new QWidget(panel);
+    attachLayout = new QHBoxLayout(attachHost);
+    attachLayout->setContentsMargins(4, 0, 4, 0);
+    attachLayout->setSpacing(6);
+    attachHost->setVisible(false);
+    layout->addWidget(attachHost);
+
     // --- поле ввода: стеклянная капсула с тонким кольцом при фокусе ---
     inputGlass = new NetworkBackdrop(NetworkBackdrop::Surface::Pill, panel);
     inputGlowAnim = new QPropertyAnimation(inputGlass, "glow", inputGlass);
@@ -2488,18 +2529,40 @@ QWidget *MainWindow::buildChatArea()
     messageInput->viewport()->setStyleSheet("background: transparent;");
     messageInput->installEventFilter(this);
 
+    attachButton = new QPushButton(QStringLiteral("Файл"), inputGlass);
+    attachButton->setCursor(Qt::PointingHandCursor);
+    attachButton->setFixedHeight(32);
+    attachButton->setToolTip(QStringLiteral("Прикрепить фото, видео или звук"));
+    attachButton->setStyleSheet(QStringLiteral(
+        "QPushButton { color: %1; background: transparent; border: 1px solid %2; border-radius: 10px; padding: 4px 10px; font-size: 12px; }"
+        "QPushButton:hover { background: rgba(255,255,255,0.08); }").arg(kTextMain, kBorder));
+    connect(attachButton, &QPushButton::clicked, this, &MainWindow::attachChatFiles);
+
+    studioFromChatButton = new QPushButton(QStringLiteral("В студию"), inputGlass);
+    studioFromChatButton->setCursor(Qt::PointingHandCursor);
+    studioFromChatButton->setFixedHeight(32);
+    studioFromChatButton->setToolTip(QStringLiteral("Открыть вложенные файлы в режиме редактирования"));
+    studioFromChatButton->setStyleSheet(attachButton->styleSheet());
+    studioFromChatButton->setEnabled(false);
+    connect(studioFromChatButton, &QPushButton::clicked, this, &MainWindow::sendChatAttachmentsToStudio);
+
     auto *send = new SendButton(inputGlass);
     sendButton = send;
     connect(sendButton, &QPushButton::clicked, this, &MainWindow::handleSendClicked);
 
     connect(messageInput, &QPlainTextEdit::textChanged, this, [this, send]() {
-        send->setReady(!messageInput->toPlainText().trimmed().isEmpty());
+        send->setReady(!messageInput->toPlainText().trimmed().isEmpty() || !m_chatAttachments.isEmpty());
+        if (studioFromChatButton)
+            studioFromChatButton->setEnabled(!m_chatAttachments.isEmpty()
+                                             || !MediaStudio::mediaPathsInText(messageInput->toPlainText()).isEmpty());
         const int lines = qMax(1, int(messageInput->document()->size().height()));
         const int lineH = QFontMetrics(messageInput->font()).lineSpacing() + 2;
         messageInput->setFixedHeight(qBound(44, lines * lineH + 16, 150));
     });
 
     inputLayout->addWidget(messageInput, 1);
+    inputLayout->addWidget(attachButton, 0, Qt::AlignBottom);
+    inputLayout->addWidget(studioFromChatButton, 0, Qt::AlignBottom);
     inputLayout->addWidget(sendButton, 0, Qt::AlignBottom);
 
     layout->addWidget(inputGlass);
@@ -2814,7 +2877,8 @@ void MainWindow::renderMessage(const ChatEntry &entry, bool animate)
     auto *bubble = new ChatBubble(author, entry.text, entry.time, entry.isUser, entry.code,
                                   animate && !entry.isUser,
                                   [this]() { if (m_stickBottom) scrollChatToBottom(false); },
-                                  chatBubblesHost);
+                                  chatBubblesHost,
+                                  [this](const QStringList &paths) { openMediaInStudio(paths); });
     // перед индикатором набора (он всегда последний)
     chatBubblesLayout->insertWidget(chatBubblesLayout->count() - 1, bubble);
     if (animate)
@@ -3793,9 +3857,12 @@ void MainWindow::openSubagentSettings(const QString &id)
 // ===========================================================================
 void MainWindow::handleSendClicked()
 {
-    const QString text = messageInput->toPlainText().trimmed();
-    if (text.isEmpty())
+    QString text = messageInput->toPlainText().trimmed();
+    if (text.isEmpty() && m_chatAttachments.isEmpty())
         return;
+    for (const QString &path : std::as_const(m_chatAttachments))
+        text += QStringLiteral("\nфайл: ") + path;
+    text = text.trimmed();
 
     m_stickBottom = true;
 
@@ -3825,6 +3892,99 @@ void MainWindow::handleSendClicked()
 
     emit messageSubmitted(m_activeAgentId, backendName, text);
     messageInput->clear();
+    m_chatAttachments.clear();
+    refreshAttachRow();
+}
+
+void MainWindow::attachChatFiles()
+{
+    const QStringList paths = QFileDialog::getOpenFileNames(
+        this, QStringLiteral("Файлы для чата"), QString(),
+        QStringLiteral("Медиа (*.png *.jpg *.jpeg *.webp *.bmp *.gif *.mp4 *.mov *.webm *.mkv *.m4v *.mp3 *.wav *.m4a *.aac)"));
+    for (const QString &path : paths) {
+        if (!m_chatAttachments.contains(path))
+            m_chatAttachments.append(path);
+    }
+    refreshAttachRow();
+}
+
+void MainWindow::sendChatAttachmentsToStudio()
+{
+    QStringList paths = m_chatAttachments;
+    if (messageInput)
+        paths.append(MediaStudio::mediaPathsInText(messageInput->toPlainText()));
+    paths.removeDuplicates();
+    openMediaInStudio(paths);
+}
+
+void MainWindow::refreshAttachRow()
+{
+    if (!attachLayout)
+        return;
+    while (QLayoutItem *item = attachLayout->takeAt(0)) {
+        if (item->widget())
+            item->widget()->deleteLater();
+        delete item;
+    }
+    if (attachHost)
+        attachHost->setVisible(!m_chatAttachments.isEmpty());
+    if (studioFromChatButton)
+        studioFromChatButton->setEnabled(!m_chatAttachments.isEmpty()
+                                         || (messageInput && !MediaStudio::mediaPathsInText(messageInput->toPlainText()).isEmpty()));
+    if (sendButton) {
+        const bool hasText = messageInput && !messageInput->toPlainText().trimmed().isEmpty();
+        static_cast<SendButton *>(sendButton)->setReady(hasText || !m_chatAttachments.isEmpty());
+    }
+    for (const QString &path : std::as_const(m_chatAttachments)) {
+        auto *chip = new QPushButton(QFileInfo(path).fileName() + QStringLiteral("  ×"), attachHost);
+        chip->setCursor(Qt::PointingHandCursor);
+        chip->setToolTip(path);
+        chip->setStyleSheet(QStringLiteral(
+            "QPushButton { color: %1; background: rgba(255,255,255,0.08); border: 1px solid %2; border-radius: 10px; padding: 3px 8px; font-size: 11px; }")
+                                .arg(kTextMain, kBorder));
+        connect(chip, &QPushButton::clicked, this, [this, path]() {
+            m_chatAttachments.removeAll(path);
+            refreshAttachRow();
+        });
+        attachLayout->addWidget(chip);
+    }
+    attachLayout->addStretch(1);
+}
+
+void MainWindow::openMediaInStudio(const QStringList &paths)
+{
+    QStringList existing;
+    for (const QString &path : paths) {
+        if (QFileInfo::exists(path))
+            existing.append(path);
+    }
+    if (existing.isEmpty() || !mediaStudio)
+        return;
+    const QString source = m_activeAgentId.isEmpty() ? m_mainAgentName : subagentName(m_activeAgentId);
+    mediaStudio->openFromChat(existing, source);
+    m_workspaceMode = 2;
+    if (workspaceSwitch)
+        workspaceSwitch->setCurrentIndex(2, true);
+    if (workspaceStack)
+        workspaceStack->setCurrentIndex(2);
+    applyWorkspaceChrome(2);
+    mediaStudio->activate();
+}
+
+void MainWindow::applyWorkspaceChrome(int index)
+{
+    if (!sidebarPanel)
+        return;
+    if (index == 2) {
+        if (!m_agentListCollapsed) {
+            toggleAgentListCollapsed();
+            m_collapsedForMedia = true;
+        }
+        return;
+    }
+    if (m_collapsedForMedia && m_agentListCollapsed)
+        toggleAgentListCollapsed();
+    m_collapsedForMedia = false;
 }
 
 void MainWindow::receiveAgentReply(const QString &agentId, const QString &text, const QString &code)

@@ -1,0 +1,15 @@
+{
+    "audio": [
+    ],
+    "canvasH": 1920,
+    "canvasPreset": "9:16",
+    "canvasW": 1080,
+    "clips": [
+    ],
+    "duckMusic": true,
+    "fps": 30,
+    "musicPath": "",
+    "musicVolume": 0.22,
+    "name": "Новый проект",
+    "safeArea": false
+}

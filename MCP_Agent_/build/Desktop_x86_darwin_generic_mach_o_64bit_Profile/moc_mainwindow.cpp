@@ -767,7 +767,14 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         "openAppSettings",
         "openMainAgentSettings",
         "openSubagentSettings",
-        "refreshWorkflow"
+        "refreshWorkflow",
+        "openMediaInStudio",
+        "paths",
+        "attachChatFiles",
+        "sendChatAttachmentsToStudio",
+        "refreshAttachRow",
+        "applyWorkspaceChrome",
+        "index"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -857,6 +864,20 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         }}),
         // Slot 'refreshWorkflow'
         QtMocHelpers::SlotData<void()>(44, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'openMediaInStudio'
+        QtMocHelpers::SlotData<void(const QStringList &)>(45, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::QStringList, 46 },
+        }}),
+        // Slot 'attachChatFiles'
+        QtMocHelpers::SlotData<void()>(47, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'sendChatAttachmentsToStudio'
+        QtMocHelpers::SlotData<void()>(48, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'refreshAttachRow'
+        QtMocHelpers::SlotData<void()>(49, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'applyWorkspaceChrome'
+        QtMocHelpers::SlotData<void(int)>(50, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::Int, 51 },
+        }}),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -908,6 +929,11 @@ void MainWindow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         case 25: _t->openMainAgentSettings(); break;
         case 26: _t->openSubagentSettings((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
         case 27: _t->refreshWorkflow(); break;
+        case 28: _t->openMediaInStudio((*reinterpret_cast<std::add_pointer_t<QStringList>>(_a[1]))); break;
+        case 29: _t->attachChatFiles(); break;
+        case 30: _t->sendChatAttachmentsToStudio(); break;
+        case 31: _t->refreshAttachRow(); break;
+        case 32: _t->applyWorkspaceChrome((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
         default: ;
         }
     }
@@ -958,14 +984,14 @@ int MainWindow::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 28)
+        if (_id < 33)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 28;
+        _id -= 33;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 28)
+        if (_id < 33)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 28;
+        _id -= 33;
     }
     return _id;
 }

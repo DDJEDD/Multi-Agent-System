@@ -1,0 +1,97 @@
+{
+    "edges": [
+        {
+            "from": "in",
+            "id": "e1",
+            "label": "",
+            "to": "if"
+        },
+        {
+            "from": "if",
+            "id": "e2",
+            "label": "ответ",
+            "to": "say"
+        },
+        {
+            "from": "if",
+            "id": "e3",
+            "label": "передать",
+            "to": "to-agent"
+        },
+        {
+            "from": "hook",
+            "id": "e4",
+            "label": "",
+            "to": "to-agent"
+        }
+    ],
+    "id": "f42e12d4-ae81-4c69-86c9-6447d1c500d6",
+    "mode": "services",
+    "name": "Первый контакт",
+    "nodes": [
+        {
+            "config": {
+            },
+            "hasIn": false,
+            "hasOut": true,
+            "id": "in",
+            "kind": "channel",
+            "title": "Входящее",
+            "type": "message.in",
+            "x": 33.947451370066545,
+            "y": 58.46508428111633
+        },
+        {
+            "config": {
+                "rule": "если человек написал"
+            },
+            "hasIn": true,
+            "hasOut": true,
+            "id": "if",
+            "kind": "guard",
+            "title": "Условие",
+            "type": "condition",
+            "x": 281.31808540723983,
+            "y": 131.46224547511312
+        },
+        {
+            "config": {
+                "text": "Здравствуйте"
+            },
+            "hasIn": true,
+            "hasOut": true,
+            "id": "say",
+            "kind": "tool",
+            "title": "Ответ",
+            "type": "reply",
+            "x": 520,
+            "y": 40
+        },
+        {
+            "config": {
+                "agent": "Главный агент"
+            },
+            "hasIn": true,
+            "hasOut": true,
+            "id": "to-agent",
+            "kind": "sub",
+            "title": "Агенту",
+            "type": "handoff",
+            "x": 520,
+            "y": 210
+        },
+        {
+            "config": {
+                "path": "/lead"
+            },
+            "hasIn": false,
+            "hasOut": true,
+            "id": "hook",
+            "kind": "channel",
+            "title": "Webhook",
+            "type": "webhook",
+            "x": 99.09828525328743,
+            "y": 206.0854839935567
+        }
+    ]
+}

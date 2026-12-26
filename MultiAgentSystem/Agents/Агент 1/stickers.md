@@ -1,0 +1,1 @@
+# Файл: stickers.md

@@ -22,11 +22,12 @@
 
 #include "src/agentsCtrl/agents.h"
 #include "src/telegramCtrl/telegramaccountclient.h"
-
+#include "workflowcanvas.h"
 #include "customwidgets.h"
 #include "backdrop.h"
 #include "subagentcard.h"
-
+class GlassSegmentedControl;
+class WorkflowCanvas;
 class QVBoxLayout;
 class QHBoxLayout;
 class QScrollArea;
@@ -115,6 +116,12 @@ private slots:
     void openSubagentSettings(const QString &id);
 
 private:
+    GlassSegmentedControl *workspaceSwitch = nullptr;
+    QStackedWidget *workspaceStack = nullptr;
+    WorkflowCanvas *workflowCanvas = nullptr;
+
+    int m_workspaceMode = 0;
+    void refreshWorkflow();
     struct ChatEntry {
         QString text;
         bool isUser;

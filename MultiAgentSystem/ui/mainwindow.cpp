@@ -61,7 +61,7 @@
 #include <cmath>
 #include <utility>
 #include <functional>
-
+#include <QFile>
 using namespace Theme;
 
 MainWindow::MainWindow(agents *agentManager, QWidget *parent)
@@ -180,8 +180,9 @@ void MainWindow::loadAgentsFromDisk()
         const QString role = extractRoleFromMinInfo(m_agentManager->getFile(agentName, "min_info"));
         const QString id = addSubagent(agentName, role);
         m_agentFolderNames[id] = agentName;
-        m_agentEnabled.insert(id, true);
+        m_agentEnabled.insert(id, true); 
     }
+    refreshWorkflow();
 }
 
 void MainWindow::refreshAgentsFromDisk()
@@ -200,6 +201,7 @@ void MainWindow::refreshAgentsFromDisk()
         const QString id = addSubagent(agentName, role);
         m_agentFolderNames[id] = agentName;
         m_agentEnabled.insert(id, true);
+
     }
 
     const QStringList ids = m_cards.keys();
@@ -216,6 +218,7 @@ void MainWindow::refreshAgentsFromDisk()
             continue;
         setSubagentRole(id, extractRoleFromMinInfo(m_agentManager->getFile(backendName, "min_info")));
     }
+    refreshWorkflow();
 }
 
 void MainWindow::syncAgentName(const QString &backendName, const QString &newName)
@@ -275,6 +278,7 @@ void MainWindow::performUiRebuild()
         showSettings();
 
     updateTypingIndicator();
+    refreshWorkflow();
 }
 
 void MainWindow::buildUi()
@@ -334,24 +338,167 @@ void MainWindow::showMainView() { fadeToPage(0); }
 QWidget *MainWindow::buildMainView()
 {
     auto *view = new QWidget(this);
+
     auto *layout = new QHBoxLayout(view);
     layout->setContentsMargins(0, 0, 0, 0);
     layout->setSpacing(0);
 
     layout->addWidget(buildSidebar());
-    layout->addWidget(buildChatArea(), 1);
+
+    auto *column = new QWidget(view);
+    column->setStyleSheet("background: transparent;");
+
+    auto *columnLayout = new QVBoxLayout(column);
+    columnLayout->setContentsMargins(0, 12, 0, 0);
+    columnLayout->setSpacing(8);
+
+    const WorkflowPalette workflowPalette{
+        QColor(kTextMain),
+        QColor(kTextSubtle),
+        QColor(kTextMuted),
+        QColor(kAccent),
+        QColor(kAccent2),
+        QColor(kAccentGreen),
+        QColor(kAccentRed)
+    };
+
+
+    auto *switchRow = new QHBoxLayout();
+    switchRow->setContentsMargins(0, 0, 0, 0);
+
+    workspaceSwitch = new GlassSegmentedControl(
+        {QStringLiteral("Чат"), QStringLiteral("Схема")},
+        workflowPalette,
+        column
+        );
+
+    workspaceSwitch->setFixedSize(240, 40);
+    workspaceSwitch->setToolTip(
+        QStringLiteral("Чат с агентом или схема оркестрации")
+        );
+
+    switchRow->addStretch(1);
+    switchRow->addWidget(workspaceSwitch);
+    switchRow->addStretch(1);
+
+    columnLayout->addLayout(switchRow);
+
+
+    workspaceStack = new QStackedWidget(column);
+    workspaceStack->setStyleSheet("background: transparent;");
+
+    workspaceStack->addWidget(buildChatArea());
+
+    auto *schemaGlass = new NetworkBackdrop(
+        NetworkBackdrop::Surface::Window,
+        workspaceStack
+        );
+
+    auto *schemaLayout = new QVBoxLayout(schemaGlass);
+    schemaLayout->setContentsMargins(8, 8, 8, 8);
+    schemaLayout->setSpacing(0);
+
+    workflowCanvas = new WorkflowCanvas(
+        workflowPalette,
+        schemaGlass
+        );
+
+    schemaLayout->addWidget(workflowCanvas);
+    workspaceStack->addWidget(schemaGlass);
+
+
+    const int initialIndex = qBound(
+        0, m_workspaceMode, workspaceStack->count() - 1
+        );
+
+    workspaceSwitch->setCurrentIndex(initialIndex, false);
+    workspaceStack->setCurrentIndex(initialIndex);
+
+    connect(
+        workspaceSwitch,
+        &GlassSegmentedControl::currentChanged,
+        this,
+        [this](int index) {
+            if (!workspaceStack ||
+                index < 0 ||
+                index >= workspaceStack->count()) {
+                return;
+            }
+
+            m_workspaceMode = index;
+            workspaceStack->setCurrentIndex(index);
+
+            if (index == 1)
+                refreshWorkflow();
+        }
+        );
+
+    columnLayout->addWidget(workspaceStack, 1);
+    layout->addWidget(column, 1);
+
 
     codePanelSeparator = new QFrame(view);
     codePanelSeparator->setFixedWidth(0);
-    codePanelSeparator->setStyleSheet("background: transparent; border: none;");
+    codePanelSeparator->setStyleSheet(
+        "background: transparent; border: none;"
+        );
     codePanelSeparator->setVisible(false);
-    layout->addWidget(codePanelSeparator);
 
+    layout->addWidget(codePanelSeparator);
     layout->addWidget(buildCodePanel());
 
     return view;
 }
 
+
+void MainWindow::refreshWorkflow()
+{
+    if (!workflowCanvas)
+        return;
+
+    QList<QPair<QString, QString>> subagents;
+
+    for (auto it = m_cards.constBegin(); it != m_cards.constEnd(); ++it) {
+        SubagentCard *card = it.value();
+
+        if (!card)
+            continue;
+
+        subagents.append({
+            card->name(),
+            card->role()
+        });
+    }
+
+    QStringList plugins;
+
+    const QString pluginsPath =
+        QString(APP_SRC_DIR) + "/PLUGINS";
+
+    QDir pluginsDir(pluginsPath);
+
+    if (pluginsDir.exists()) {
+        const QStringList directories = pluginsDir.entryList(
+            QDir::Dirs | QDir::NoDotAndDotDot
+            );
+
+        for (const QString &directory : directories) {
+            const QString pluginPath =
+                pluginsDir.filePath(directory);
+
+            if (QFile::exists(pluginPath + "/manifest.md") ||
+                QFile::exists(pluginPath + "/manifest.json")) {
+                plugins.append(directory);
+            }
+        }
+    }
+
+    workflowCanvas->setContext(
+        m_mainAgentName,
+        subagents,
+        plugins
+        );
+}
 bool MainWindow::eventFilter(QObject *watched, QEvent *event)
 {
     if (watched == messageInput) {
@@ -420,6 +567,7 @@ QString MainWindow::addSubagent(const QString &name, const QString &role)
     m_agentEnabled.insert(id, true);
     subagentCountLabel->setText(QString::number(m_cards.size()));
 
+
     return id;
 }
 
@@ -435,6 +583,7 @@ void MainWindow::removeSubagent(const QString &id)
         if (m_activeAgentId == id)
             selectMainAgent();
     }
+    refreshWorkflow();
 }
 
 bool MainWindow::hasSubagent(const QString &id) const { return m_cards.contains(id); }
